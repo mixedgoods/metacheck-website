@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker</title>
+  <meta name="description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <link rel="canonical" href="https://metacheckpro.com/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MetaCheck">
+  <meta property="og:title" content="MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker">
+  <meta property="og:description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <meta property="og:url" content="https://metacheckpro.com/">
+  <meta property="og:image" content="https://metacheckpro.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker">
+  <meta name="twitter:description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <meta name="twitter:image" content="https://metacheckpro.com/og-image.png">
+  <meta name="twitter:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MetaCheck",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "url": "https://metacheckpro.com/",
+    "description": "Forthcoming Chrome extension meta tag analyzer, meta description checker, SERP preview tool, Open Graph validator, and SEO meta checker.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" alt="MetaCheck logo" width="28" height="28">
+        <span>MetaCheck</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#compare">Why MetaCheck</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg id="icon-sun" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="M4.93 4.93l1.41 1.41"></path>
+            <path d="M17.66 17.66l1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="M6.34 17.66l-1.41 1.41"></path>
+            <path d="M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="theme-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">Light</span>
+        </button>
+
+        <button type="button" class="btn-primary btn-header btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Coming Soon to Chrome Web Store</span>
+          </div>
+          <h1>Your Meta Tags Are Costing You Clicks. Fix Them in One Click.</h1>
+          <p class="hero-subheadline">Instant 0-100 score on any page. See exactly how you look in Google. Copy the fix. No account needed.</p>
+          <div class="hero-cta-group">
+            <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+            <p class="hero-note">No account. No credit card. Works on any page.</p>
+          </div>
+        </div>
+
+        <div class="demo-shell" aria-hidden="true">
+          <div class="demo-topbar">
+            <div class="demo-brand">
+              <img src="/favicon.svg" alt="" width="18" height="18">
+              <span>MetaCheck</span>
+            </div>
+            <span class="demo-url">metacheckpro.com/guide</span>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-score-row">
+              <div class="demo-circle">
+                <span class="demo-score-num demo-score-bad">42</span>
+                <span class="demo-score-num demo-score-good">98</span>
+              </div>
+
+              <div class="demo-score-meta">
+                <div class="demo-state demo-state-bad">
+                  <div class="demo-state-title demo-state-title-bad">Needs Attention</div>
+                  <div class="demo-state-sub">2 critical meta issues found</div>
+                </div>
+                <div class="demo-state demo-state-good">
+                  <div class="demo-state-title demo-state-title-good">Healthy Page</div>
+                  <div class="demo-state-sub">Meta tags &amp; Open Graph ready</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-checks">
+              <div class="demo-checks-layer demo-checks-bad">
+                <div class="demo-check-item">
+                  <span>Meta description</span>
+                  <span class="demo-pill demo-pill-red">Missing</span>
+                </div>
+                <div class="demo-check-item">
+                  <span>Title length (76 chars)</span>
+                  <span class="demo-pill demo-pill-orange">Too long</span>
+                </div>
+                <div class="demo-check-item">
+                  <span>Open Graph image</span>
+                  <span class="demo-pill demo-pill-red">Not set</span>
+                </div>
+              </div>
+
+              <div class="demo-checks-layer demo-checks-good">
+                <div class="demo-check-item">
+                  <span>Meta description (148 chars)</span>
+                  <span class="demo-pill demo-pill-green">Optimal</span>
+                </div>
+                <div class="demo-check-item">
+                  <span>Title length (56 chars)</span>
+                  <span class="demo-pill demo-pill-green">Optimal</span>
+                </div>
+                <div class="demo-check-item">
+                  <span>Open Graph image</span>
+                  <span class="demo-pill demo-pill-green">Valid</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-action-wrap">
+              <div class="demo-action-bar">
+                <span class="demo-action-text">
+                  <span class="demo-action-label demo-action-before">Copy Corrected Meta Tags</span>
+                  <span class="demo-action-label demo-action-after">Fix Copied to Clipboard</span>
+                </span>
+                <span>1-Click</span>
+              </div>
+              <span class="demo-click-ring"></span>
+              <svg class="demo-cursor" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 3l14 9-6.2 1.8L10 20 5 3z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pain Comparison -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Stop Auditing Meta Tags the Slow Way</h2>
+          <p>MetaCheck is a forthcoming Chrome extension built to replace repetitive tab-switching with a fast, clear meta tag analyzer.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="card compare-card">
+            <h3>
+              <span class="compare-dot compare-dot-red" aria-hidden="true"></span>
+              <span>The Manual Way</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
+                <span>Open DevTools and dig through the HTML head on every page</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
+                <span>Find the meta tag manually and guess character count limits</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
+                <span>Forget structured data and heading hierarchy checks</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
+                <span>Check social previews one by one across separate validators</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card compare-card">
+            <h3>
+              <span class="compare-dot compare-dot-green" aria-hidden="true"></span>
+              <span>The Instant Way</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
+                <span>Click the extension icon on any page you are reviewing</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
+                <span>Get an instant 0-100 health score (coming soon)</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
+                <span>See every title, description, heading, and social tag issue in one view</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
+                <span>Copy the corrected HTML fix and move on</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built as an All-in-One SEO Meta Checker</h2>
+          <p>Designed to combine a meta description checker, SERP preview tool, and Open Graph validator in one lightweight Chrome extension — coming soon.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <h3>0-100 Score</h3>
+            <p>Color-coded so you know instantly if a page is healthy.</p>
+            <div class="score-legend" aria-label="Score color ranges">
+              <span class="score-chip score-chip-red">0–49 Red</span>
+              <span class="score-chip score-chip-orange">50–79 Orange</span>
+              <span class="score-chip score-chip-green">80–100 Green</span>
+            </div>
+          </article>
+
+          <article class="card feature-card">
+            <h3>SERP Preview</h3>
+            <p>Preview your title and description in desktop and mobile search layouts using our SERP preview tool.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>Social Preview</h3>
+            <p>Check Open Graph and Twitter cards before you share with a built-in Open Graph validator.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>One-Click Fixes</h3>
+            <p>Copy a corrected meta tag snippet straight to your clipboard without rewriting markup by hand.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>Heading Audit</h3>
+            <p>Spot broken H1/H2 structure and missing alt text alongside your meta tag analyzer results.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>
+              <span>Bulk Mode</span>
+              <span class="inline-badge">Pro · Coming Soon</span>
+            </h3>
+            <p>Scan a whole sitemap at once. Pro feature, coming soon.</p>
+          </article>
+        </div>
+
+        <p class="seo-disclaimer">Note: SERP previews provide an estimated desktop and mobile search layout. Search engines like Google dynamically decide how page titles and descriptions are displayed in live results.</p>
+      </div>
+    </section>
+
+    <!-- 4. Trust Row -->
+    <section class="trust-section" aria-label="Who MetaCheck is built for">
+      <div class="container trust-inner">
+        <p class="trust-heading">Built for SEOs, marketers, and developers who check pages all day.</p>
+        <div class="trust-badges">
+          <span class="trust-badge">Free plan</span>
+          <span class="trust-badge">No account required</span>
+          <span class="trust-badge">Works on any page</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple Pricing — Launching Soon</h2>
+          <p>Start with the free Chrome extension when it launches, with optional Pro tools planned for high-volume audits.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card pricing-card">
+            <div>
+              <div class="pricing-top">
+                <h3>Free</h3>
+                <div class="pricing-badges">
+                  <span class="badge-coming-soon">Coming Soon</span>
+                </div>
+              </div>
+              <p class="pricing-price">$0</p>
+              <p class="pricing-sub">Core analyzer for everyday single-page checks</p>
+              <ul class="pricing-list">
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Core meta tag analyzer</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Unlimited single-page checks</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Desktop &amp; mobile SERP preview</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Open Graph &amp; heading audit</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+          </article>
+
+          <article class="card pricing-card pricing-card-pro">
+            <div>
+              <div class="pricing-top">
+                <h3>Pro</h3>
+                <div class="pricing-badges">
+                  <span class="badge-best-value">Best Value</span>
+                  <span class="badge-coming-soon">Coming Soon</span>
+                </div>
+              </div>
+              <p class="pricing-price">$12/month</p>
+              <p class="pricing-sub">or $99/year — planned Pro tier, not yet live</p>
+              <ul class="pricing-list">
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Bulk sitemap analysis</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>CSV and PDF export</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Score history tracking</span></li>
+                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Priority support</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Notify Me — Coming Soon</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA -->
+    <section class="section final-cta">
+      <div class="container">
+        <div class="final-cta-box">
+          <h2>Ready for Faster Meta Tag Audits?</h2>
+          <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+          <p class="final-cta-note">Install it once. Check every page you touch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="MetaCheck logo" width="24" height="24">
+          <span>MetaCheck</span>
+        </a>
+        <div class="footer-links">
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="mailto:hello@metacheckpro.com">hello@metacheckpro.com</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
