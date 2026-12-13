@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MetaCheck — Meta Tag Analyzer, SERP Preview &amp; SEO Guides</title>
+    <link>https://metacheckpro.com/</link>
+    <description>Browser-local meta tag analyzer, Desktop &amp; Mobile SERP snippet simulator, Open Graph reference guides, and SEO checklists.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 13 Dec 2026 17:30:00 GMT</lastBuildDate>
+    <atom:link href="https://metacheckpro.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>MetaCheck Live Web Meta Tag Analyzer &amp; SERP Preview Tool</title>
+      <link>https://metacheckpro.com/</link>
+      <guid isPermaLink="true">https://metacheckpro.com/</guid>
+      <pubDate>Sun, 13 Dec 2026 17:30:00 GMT</pubDate>
+      <description>Run an instant 0-100 meta tag score, check Desktop and Mobile Google SERP previews, validate Open Graph tags, and copy corrected HTML fixes locally.</description>
+    </item>
+    <item>
+      <title>Complete Pre-Publish SEO Meta Tag Checklist &amp; Head Boilerplate</title>
+      <link>https://metacheckpro.com/meta-tag-checklist.html</link>
+      <guid isPermaLink="true">https://metacheckpro.com/meta-tag-checklist.html</guid>
+      <pubDate>Sun, 13 Dec 2026 17:30:00 GMT</pubDate>
+      <description>Verify title tags, meta descriptions, self-referencing canonicals, Open Graph tags, robots directives, and H1 hierarchy before shipping a page.</description>
+    </item>
+    <item>
+      <title>SERP Preview Guide: Title Tag &amp; Meta Description Length Limits</title>
+      <link>https://metacheckpro.com/serp-preview-guide.html</link>
+      <guid isPermaLink="true">https://metacheckpro.com/serp-preview-guide.html</guid>
+      <pubDate>Sun, 13 Dec 2026 17:30:00 GMT</pubDate>
+      <description>Pixel width vs character count targets for Google Desktop and Mobile search snippets to avoid mid-sentence truncation.</description>
+    </item>
+    <item>
+      <title>Open Graph &amp; Twitter Card Validator Guide (1200x630 Specs)</title>
+      <link>https://metacheckpro.com/open-graph-validator-guide.html</link>
+      <guid isPermaLink="true">https://metacheckpro.com/open-graph-validator-guide.html</guid>
+      <pubDate>Sun, 13 Dec 2026 17:30:00 GMT</pubDate>
+      <description>Required og:title, og:description, og:image, and twitter:card tags for clean social previews across LinkedIn, Facebook, X, WhatsApp, and Slack.</description>
+    </item>
+  </channel>
+</rss>

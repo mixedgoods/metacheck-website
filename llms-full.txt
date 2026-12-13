@@ -1,0 +1,20 @@
+# MetaCheck — Complete Tool & Technical Reference
+
+> MetaCheck (`https://metacheckpro.com/`) is an instant SEO meta tag analyzer, SERP snippet simulator, and Open Graph validator designed for SEOs, developers, and marketers. The web analyzer runs 100% locally inside the browser; the companion Chrome extension is coming soon.
+
+## MetaCheck 0–100 Scoring Rubric
+1. **Title Tag (25 pts):** Optimal length `40–60` characters (`~580 px` desktop max). Missing title = 0 pts; `< 40` chars = 14 pts; `61–75` chars = 16 pts; `> 75` chars = 10 pts.
+2. **Meta Description (25 pts):** Optimal length `120–160` characters (`~920 px` desktop / `~680 px` mobile). Missing description = 0 pts; `< 120` chars = 8–15 pts; `> 160` chars = 10–16 pts.
+3. **Self-Referencing Canonical Link (12 pts):** `<link rel="canonical" href="https://...">` prevents duplicate URL parameter indexing.
+4. **Open Graph Social Tags (14 pts):** `og:title` (6 pts), `og:description` (6 pts), and `og:image` (`1200×630` recommended, 2 pts).
+5. **Twitter / X Card Tags (4 pts):** `twitter:card` (`summary_large_image`) and `twitter:title`.
+6. **Heading Structure (10 pts):** Exactly one `<h1>` and sequential `H1 -> H2 -> H3` hierarchy without skipped levels.
+7. **Image Alt Attributes (10 pts):** Non-decorative `<img>` tags include descriptive `alt` text (`-2` pts per missing alt, up to `-10`).
+
+## Canonical Indexable Routes
+- `https://metacheckpro.com/` — Main Page, Live Web Meta Tag Checker, SERP Preview & Benchmark Reference
+- `https://metacheckpro.com/meta-tag-checklist.html` — Pre-Publish SEO Meta Tag Checklist & Boilerplate
+- `https://metacheckpro.com/serp-preview-guide.html` — Google Desktop & Mobile SERP Snippet Length Guide
+- `https://metacheckpro.com/open-graph-validator-guide.html` — Open Graph & Twitter/X Card Tag Reference
+- `https://metacheckpro.com/privacy-policy.html` — Privacy Policy (Draft)
+- `https://metacheckpro.com/terms.html` — Terms of Service (Draft)
