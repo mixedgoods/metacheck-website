@@ -286,6 +286,12 @@ summary:focus-visible {
   font-size: 0.78rem;
 }
 
+@media (max-width: 520px) {
+  .header-actions .btn-header {
+    display: none;
+  }
+}
+
 .btn-outline {
   display: inline-flex;
   align-items: center;
