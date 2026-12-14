@@ -19,7 +19,7 @@ const res = await fetch("https://api.indexnow.org/indexnow", {
   body: JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList: urls }),
 });
 console.log(`IndexNow HTTP Status: ${res.status}`);
-if (!res.ok) {
+if (![200, 202].includes(res.status)) {
   console.error(await res.text().catch(() => ""));
   process.exit(1);
 }
