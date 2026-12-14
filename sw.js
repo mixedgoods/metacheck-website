@@ -1,11 +1,11 @@
-const CACHE_NAME = "metacheck-v3";
+const CACHE_NAME = "metacheck-v4";
 const PRECACHE_URLS = [
   "/",
-  "/meta-tag-checklist.html",
-  "/serp-preview-guide.html",
-  "/open-graph-validator-guide.html",
-  "/styles.min.css?v=20261213b",
-  "/script.min.js?v=20261213b",
+  "/meta-tag-checklist",
+  "/serp-preview-guide",
+  "/open-graph-validator-guide",
+  "/styles.min.css?v=20261214a",
+  "/script.min.js?v=20261214a",
   "/favicon.svg"
 ];
 
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
+          if (res && res.status === 200 && !res.redirected && res.type === "basic") {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           }

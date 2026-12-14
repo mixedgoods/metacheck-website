@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Open Graph &amp; Twitter Card Validator Guide (1200x630) | MetaCheck</title>
   <meta name="description" content="Complete Open Graph validator reference covering og:title, og:description, og:image (1200x630), og:url, and twitter:card tags for LinkedIn, X, Facebook, and Slack.">
-  <link rel="canonical" href="https://metacheckpro.com/open-graph-validator-guide.html">
+  <link rel="canonical" href="https://metacheckpro.com/open-graph-validator-guide">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MetaCheck">
   <meta property="og:title" content="Open Graph &amp; Twitter Card Validator Guide (1200x630) | MetaCheck">
   <meta property="og:description" content="Fix broken social share previews with exact Open Graph and Twitter Card markup.">
-  <meta property="og:url" content="https://metacheckpro.com/open-graph-validator-guide.html">
+  <meta property="og:url" content="https://metacheckpro.com/open-graph-validator-guide">
   <meta property="og:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.min.css?v=20261213b">
+  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
   <script type="application/ld+json">
   [
     {
@@ -25,14 +25,14 @@
       "dateModified": "2026-12-13",
       "author": { "@type": "Organization", "name": "MetaCheck" },
       "publisher": { "@type": "Organization", "name": "MetaCheck", "url": "https://metacheckpro.com/" },
-      "mainEntityOfPage": "https://metacheckpro.com/open-graph-validator-guide.html"
+      "mainEntityOfPage": "https://metacheckpro.com/open-graph-validator-guide"
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://metacheckpro.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Open Graph Guide", "item": "https://metacheckpro.com/open-graph-validator-guide.html" }
+        { "@type": "ListItem", "position": 2, "name": "Open Graph Guide", "item": "https://metacheckpro.com/open-graph-validator-guide" }
       ]
     },
     {
@@ -62,9 +62,9 @@
       </a>
       <nav class="header-nav" aria-label="Primary">
         <a href="/#live-checker">Live Checker</a>
-        <a href="/meta-tag-checklist.html">Checklist</a>
-        <a href="/serp-preview-guide.html">SERP Guide</a>
-        <a href="/open-graph-validator-guide.html">Open Graph</a>
+        <a href="/meta-tag-checklist">Checklist</a>
+        <a href="/serp-preview-guide">SERP Guide</a>
+        <a href="/open-graph-validator-guide">Open Graph</a>
       </nav>
       <div class="header-actions">
         <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">
@@ -79,9 +79,9 @@
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <div class="mobile-drawer-links">
         <a href="/#live-checker">Live Checker</a>
-        <a href="/meta-tag-checklist.html">Meta Tag Checklist</a>
-        <a href="/serp-preview-guide.html">SERP Preview Guide</a>
-        <a href="/open-graph-validator-guide.html">Open Graph Guide</a>
+        <a href="/meta-tag-checklist">Meta Tag Checklist</a>
+        <a href="/serp-preview-guide">SERP Preview Guide</a>
+        <a href="/open-graph-validator-guide">Open Graph Guide</a>
       </div>
     </nav>
   </header>
@@ -97,7 +97,7 @@
 
         <section class="legal-section">
           <h2>Quick Answer: Required Tags for Rich Social Link Cards</h2>
-          <p>Every shared page needs `og:title`, `og:description`, `og:type`, `og:url`, and an absolute HTTPS `og:image` sized at `1200&times;630` pixels, paired with `&lt;meta name="twitter:card" content="summary_large_image"&gt;`. Missing `og:image` or using a relative image URL causes plain-text previews in Slack, LinkedIn, and X.</p>
+          <p>Every shared page needs <code>og:title</code>, <code>og:description</code>, `og:type`, <code>og:url</code>, and an absolute HTTPS <code>og:image</code> sized at <code>1200&times;630</code> pixels, paired with `&lt;meta name="twitter:card" content="summary_large_image"&gt;`. Missing <code>og:image</code> or using a relative image URL causes plain-text previews in Slack, LinkedIn, and X.</p>
         </section>
 
         <section class="legal-section">
@@ -110,8 +110,8 @@
               <tbody>
                 <tr><td><strong>og:title</strong></td><td>Up to 60&ndash;70 chars</td><td>Facebook, LinkedIn, Slack, Discord, WhatsApp</td></tr>
                 <tr><td><strong>og:description</strong></td><td>110&ndash;160 chars</td><td>All social and chat unfurlers</td></tr>
-                <tr><td><strong>og:image</strong></td><td>Absolute HTTPS `1200&times;630` PNG/JPG/WebP</td><td>Large rich preview card across social feeds</td></tr>
-                <tr><td><strong>twitter:card</strong></td><td>`summary_large_image`</td><td>X / Twitter large image link card</td></tr>
+                <tr><td><strong>og:image</strong></td><td>Absolute HTTPS <code>1200&times;630</code> PNG/JPG/WebP</td><td>Large rich preview card across social feeds</td></tr>
+                <tr><td><strong>twitter:card</strong></td><td><code>summary_large_image</code></td><td>X / Twitter large image link card</td></tr>
               </tbody>
             </table>
           </div>
@@ -119,19 +119,19 @@
 
         <section class="legal-section">
           <h2>Refreshing Cached Social Previews</h2>
-          <p>Social crawlers cache Open Graph metadata aggressively. After updating `og:image` or `og:title`, append a cache-busting filename or run the official LinkedIn Post Inspector and Meta Sharing Debugger to force an immediate re-scrape.</p>
+          <p>Social crawlers cache Open Graph metadata aggressively. After updating <code>og:image</code> or <code>og:title</code>, append a cache-busting filename or run the official LinkedIn Post Inspector and Meta Sharing Debugger to force an immediate re-scrape.</p>
         </section>
       </div>
 
       <aside class="article-rail">
         <div class="card">
           <h3>Check Your Social Card</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Validate `og:title`, `og:description`, `og:image`, and `twitter:card` tags in seconds.</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Validate <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, and <code>twitter:card</code> tags in seconds.</p>
           <a class="btn-primary" style="width:100%;margin-top:0.75rem;" href="/#live-checker">Open OG Validator</a>
           <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0;">
           <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
-            <a href="/meta-tag-checklist.html">Pre-Publish Meta Tag Checklist &rarr;</a>
-            <a href="/serp-preview-guide.html">SERP Preview Length Guide &rarr;</a>
+            <a href="/meta-tag-checklist">Pre-Publish Meta Tag Checklist &rarr;</a>
+            <a href="/serp-preview-guide">SERP Preview Length Guide &rarr;</a>
           </div>
         </div>
       </aside>
@@ -146,16 +146,16 @@
           <span>MetaCheck</span>
         </a>
         <div class="footer-links">
-          <a href="/meta-tag-checklist.html">Meta Tag Checklist</a>
-          <a href="/serp-preview-guide.html">SERP Preview Guide</a>
-          <a href="/open-graph-validator-guide.html">Open Graph Guide</a>
-          <a href="/privacy-policy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms of Service</a>
+          <a href="/meta-tag-checklist">Meta Tag Checklist</a>
+          <a href="/serp-preview-guide">SERP Preview Guide</a>
+          <a href="/open-graph-validator-guide">Open Graph Guide</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
         </div>
       </div>
       <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
     </div>
   </footer>
-  <script src="/script.min.js?v=20261213b"></script>
+  <script src="/script.min.js?v=20261214a"></script>
 </body>
 </html>

@@ -43,6 +43,7 @@ for (const file of INDEXABLE_HTML) {
   assert.ok(title.length > 10 && !titles.has(title), `Invalid/duplicate title in ${file}`);
   assert.ok(desc.length > 35 && !descriptions.has(desc), `Invalid/duplicate description in ${file}`);
   assert.ok(canon.startsWith("https://metacheckpro.com/") && !canonicals.has(canon), `Invalid/duplicate canonical in ${file}`);
+  assert.equal(/\.html$/i.test(canon), false, `Canonical must be extensionless (matching Cloudflare Pages): ${canon}`);
   titles.add(title);
   descriptions.add(desc);
   canonicals.add(canon);
@@ -61,11 +62,13 @@ for (const file of INDEXABLE_HTML) {
     assert.match(img, /\bheight="\d+"/i, `${file} img missing integer height: ${img}`);
   }
 
-  // Verify local links and asset refs resolve to real files
+  // Verify local links and asset refs resolve to real files (supporting extensionless HTML)
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]+)/gi)) {
     const rel = m[1].slice(1);
     if (!rel) continue;
-    assert.ok(fs.existsSync(path.join(rootDir, rel)), `${file} references missing path /${rel}`);
+    const existsDirect = fs.existsSync(path.join(rootDir, rel));
+    const existsHtml = fs.existsSync(path.join(rootDir, `${rel}.html`));
+    assert.ok(existsDirect || existsHtml, `${file} references missing path /${rel}`);
   }
 
   // Validate JSON-LD

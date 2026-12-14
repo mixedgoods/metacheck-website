@@ -3,11 +3,11 @@
 
 ## Core Web Tools & Pages
 - [MetaCheck Home & Live Web Meta Tag Checker](https://metacheckpro.com/): Run an instant 0-100 SEO meta tag audit in your browser, preview Desktop (~580px) and Mobile (~360px) Google SERP snippets, inspect Open Graph social cards, and copy corrected HTML tags. Chrome extension launching soon.
-- [Pre-Publish Meta Tag Checklist](https://metacheckpro.com/meta-tag-checklist.html): Copy-paste HTML `<head>` boilerplate and pre-launch checklist covering `<title>`, `<meta name="description">`, canonical URLs, Open Graph, Twitter Cards, robots directives, and H1 hierarchy.
-- [SERP Preview & Truncation Length Guide](https://metacheckpro.com/serp-preview-guide.html): Exact character and pixel width guidelines (40-60 chars / ~580 px titles; 120-160 chars / ~920 px descriptions) so Google search snippets don't truncate mid-phrase.
-- [Open Graph & Twitter Card Validator Guide](https://metacheckpro.com/open-graph-validator-guide.html): Complete `og:title`, `og:description`, `og:image` (1200x630), `og:url`, and `twitter:card` specifications plus social cache refresh steps.
+- [Pre-Publish Meta Tag Checklist](https://metacheckpro.com/meta-tag-checklist): Copy-paste HTML `<head>` boilerplate and pre-launch checklist covering `<title>`, `<meta name="description">`, canonical URLs, Open Graph, Twitter Cards, robots directives, and H1 hierarchy.
+- [SERP Preview & Truncation Length Guide](https://metacheckpro.com/serp-preview-guide): Exact character and pixel width guidelines (40-60 chars / ~580 px titles; 120-160 chars / ~920 px descriptions) so Google search snippets don't truncate mid-phrase.
+- [Open Graph & Twitter Card Validator Guide](https://metacheckpro.com/open-graph-validator-guide): Complete `og:title`, `og:description`, `og:image` (1200x630), `og:url`, and `twitter:card` specifications plus social cache refresh steps.
 
 ## Policies & Feeds
-- [Privacy Policy](https://metacheckpro.com/privacy-policy.html)
-- [Terms of Service](https://metacheckpro.com/terms.html)
+- [Privacy Policy](https://metacheckpro.com/privacy-policy)
+- [Terms of Service](https://metacheckpro.com/terms)
 - [RSS Feed](https://metacheckpro.com/feed.xml)

@@ -13,8 +13,8 @@
 
 ## Canonical Indexable Routes
 - `https://metacheckpro.com/` — Main Page, Live Web Meta Tag Checker, SERP Preview & Benchmark Reference
-- `https://metacheckpro.com/meta-tag-checklist.html` — Pre-Publish SEO Meta Tag Checklist & Boilerplate
-- `https://metacheckpro.com/serp-preview-guide.html` — Google Desktop & Mobile SERP Snippet Length Guide
-- `https://metacheckpro.com/open-graph-validator-guide.html` — Open Graph & Twitter/X Card Tag Reference
-- `https://metacheckpro.com/privacy-policy.html` — Privacy Policy (Draft)
-- `https://metacheckpro.com/terms.html` — Terms of Service (Draft)
+- `https://metacheckpro.com/meta-tag-checklist` — Pre-Publish SEO Meta Tag Checklist & Boilerplate
+- `https://metacheckpro.com/serp-preview-guide` — Google Desktop & Mobile SERP Snippet Length Guide
+- `https://metacheckpro.com/open-graph-validator-guide` — Open Graph & Twitter/X Card Tag Reference
+- `https://metacheckpro.com/privacy-policy` — Privacy Policy (Draft)
+- `https://metacheckpro.com/terms` — Terms of Service (Draft)

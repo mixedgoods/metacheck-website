@@ -193,6 +193,7 @@ summary:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.4rem;
   font-weight: 700;
   font-size: 0.94rem;
@@ -543,7 +544,7 @@ summary:focus-visible {
 
 .demo-checks {
   position: relative;
-  min-height: 112px;
+  min-height: 162px;
   margin-bottom: 1.15rem;
 }
 
@@ -1085,6 +1086,9 @@ summary:focus-visible {
 
 .footer-links a {
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-links a:hover {
@@ -1309,6 +1313,7 @@ summary:focus-visible {
 .checker-input,
 .checker-textarea {
   width: 100%;
+  min-height: 44px;
   padding: 0.65rem 0.78rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -1594,4 +1599,10 @@ summary:focus-visible {
   align-items: center;
   min-height: 44px;
   color: var(--text);
+}
+
+.feature-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
