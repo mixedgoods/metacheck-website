@@ -1601,7 +1601,8 @@ summary:focus-visible {
   color: var(--text);
 }
 
-.feature-card a {
+.feature-card a,
+.article-rail .card a:not(.btn-primary) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

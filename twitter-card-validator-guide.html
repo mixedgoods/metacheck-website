@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter (X) Card Tags: Sizes &amp; Setup Guide | MetaCheck</title>
+  <meta name="description" content="Set up Twitter (X) card meta tags: choose summary or summary_large_image, add image tags, use Open Graph fallbacks, and check the markup before sharing.">
+  <link rel="canonical" href="https://metacheckpro.com/twitter-card-validator-guide">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MetaCheck">
+  <meta property="og:title" content="Twitter (X) Card Tags: Sizes &amp; Setup Guide | MetaCheck">
+  <meta property="og:description" content="How to set up Twitter (X) card meta tags, with Open Graph fallbacks and a checklist.">
+  <meta property="og:url" content="https://metacheckpro.com/twitter-card-validator-guide">
+  <meta property="og:image" content="https://metacheckpro.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Twitter (X) Card Meta Tags: Setup Guide and Checklist",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "author": {
+      "@type": "Organization",
+      "name": "MetaCheck"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MetaCheck",
+      "url": "https://metacheckpro.com/"
+    },
+    "mainEntityOfPage": "https://metacheckpro.com/twitter-card-validator-guide"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://metacheckpro.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Twitter Card Guide",
+        "item": "https://metacheckpro.com/twitter-card-validator-guide"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need both Open Graph and Twitter tags?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often you can set Open Graph tags and add only twitter:card. X can use Open Graph values when a Twitter-specific tag is missing, but setting twitter:image explicitly is a safe extra."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which twitter:card value should I choose?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most pages use summary_large_image for a wide preview. Use summary when you want a compact card with a small square thumbnail."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my old image still showing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Platforms cache link previews. Wait for the cache to refresh, or publish the image under a new file name so the platform fetches a fresh copy."
+        }
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/favicon.svg" alt="MetaCheck logo" width="28" height="28">
+        <span>MetaCheck</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="/#live-checker">Live Checker</a>
+        <a href="/meta-tag-checklist">Checklist</a>
+        <a href="/serp-preview-guide">SERP Guide</a>
+        <a href="/open-graph-validator-guide">Open Graph</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg id="icon-sun" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M6.34 17.66l-1.41 1.41"></path><path d="M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg id="icon-moon" class="theme-icon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span id="theme-toggle-label">Light</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+        <a class="btn-primary btn-header" href="/#live-checker">Open SERP Tool</a>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <div class="mobile-drawer-links">
+        <a href="/#live-checker">Live Checker</a>
+        <a href="/meta-tag-checklist">Meta Tag Checklist</a>
+        <a href="/serp-preview-guide">SERP Preview Guide</a>
+        <a href="/open-graph-validator-guide">Open Graph Guide</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container article-layout">
+      <div class="article-body">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Twitter Card Guide</span>
+        </nav>
+        <h1>Twitter (X) Card Meta Tags: Setup Guide</h1>
+        <p class="legal-updated">Last updated <time datetime="2026-12-15">Dec 15, 2026</time></p>
+
+        <section class="legal-section">
+          <h2>Quick Answer</h2>
+          <p>Add <code>twitter:card</code> to your page head, usually <code>summary_large_image</code>, and provide a title, description, and image. X can fall back to your Open Graph tags when a Twitter tag is missing, so most sites set Open Graph first and add only <code>twitter:card</code> and, if needed, <code>twitter:image</code>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Minimal Working Markup</h2>
+          <pre class="checker-code-pre">&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta property="og:title" content="Your page title"&gt;
+&lt;meta property="og:description" content="One or two sentences about the page."&gt;
+&lt;meta property="og:image" content="https://example.com/og-image.png"&gt;
+&lt;meta name="twitter:image" content="https://example.com/og-image.png"&gt;</pre>
+          <p>Use absolute URLs for images and keep the page itself publicly reachable so the preview can be fetched.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Which Card Type to Use</h2>
+          <div class="ref-table-wrap">
+            <table class="ref-table">
+              <thead><tr><th>Card</th><th>Best For</th><th>Image Shape</th></tr></thead>
+              <tbody>
+                <tr><td><code>summary_large_image</code></td><td>Articles, tools, landing pages</td><td>Wide image (about 2:1)</td></tr>
+                <tr><td><code>summary</code></td><td>Compact link with small thumbnail</td><td>Square image (about 1:1)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Check the current X developer documentation for exact size and file-size limits, because platform rules change. A 1200&times;630 image works well as a wide social image on most platforms.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Pre-Share Checklist</h2>
+          <ul>
+            <li><code>twitter:card</code> is present and set to a supported value.</li>
+            <li>Title and description are specific to the page and not truncated awkwardly.</li>
+            <li>The image URL is absolute, loads over HTTPS, and is not blocked by <code>robots.txt</code> or a login.</li>
+            <li>The image has useful content near the center, because platforms crop differently.</li>
+            <li>After changing an image, expect cached previews to update slowly. Use a new file name to force a fresh fetch.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Check Your Tags</h2>
+          <p>Paste your page into the <a href="/#live-checker">MetaCheck live checker</a> to inspect your social tags next to your search snippet. For the shared Open Graph fields, see the <a href="/open-graph-validator-guide">Open Graph validator guide</a>, and for a full pre-launch list use the <a href="/meta-tag-checklist">meta tag checklist</a>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Frequently Asked Questions</h2>
+          <h3>Do I need both Open Graph and Twitter tags?</h3>
+          <p>Often you can set Open Graph tags and add only twitter:card. X can use Open Graph values when a Twitter-specific tag is missing, but setting twitter:image explicitly is a safe extra.</p>
+          <h3>Which twitter:card value should I choose?</h3>
+          <p>Most pages use summary_large_image for a wide preview. Use summary when you want a compact card with a small square thumbnail.</p>
+          <h3>Why is my old image still showing?</h3>
+          <p>Platforms cache link previews. Wait for the cache to refresh, or publish the image under a new file name so the platform fetches a fresh copy.</p>
+        </section>
+      </div>
+
+      <aside class="article-rail">
+        <div class="card">
+          <h3>Preview Your Snippet</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Toggle live Desktop (~580px) and Mobile (~360px) previews inside MetaCheck.</p>
+          <a class="btn-primary" style="width:100%;margin-top:0.75rem;" href="/#live-checker">Launch SERP Preview</a>
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0;">
+          <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
+            <a href="/open-graph-validator-guide">Open Graph Validator Guide &rarr;</a>
+            <a href="/meta-tag-checklist">Pre-Publish Meta Tag Checklist &rarr;</a>
+            <a href="/open-graph-validator-guide">Open Graph Validator Guide &rarr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="MetaCheck logo" width="24" height="24">
+          <span>MetaCheck</span>
+        </a>
+        <div class="footer-links">
+          <a href="/meta-tag-checklist">Meta Tag Checklist</a>
+          <a href="/serp-preview-guide">SERP Preview Guide</a>
+          <a href="/open-graph-validator-guide">Open Graph Guide</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+    </div>
+  </footer>
+  <script src="/script.min.js?v=20261214a"></script>
+</body>
+</html>

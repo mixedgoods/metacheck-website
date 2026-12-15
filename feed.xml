@@ -5,7 +5,7 @@
     <link>https://metacheckpro.com/</link>
     <description>Browser-local meta tag analyzer, Desktop &amp; Mobile SERP snippet simulator, Open Graph reference guides, and SEO checklists.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 17:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:00:00 GMT</lastBuildDate>
     <atom:link href="https://metacheckpro.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>MetaCheck Live Web Meta Tag Analyzer &amp; SERP Preview Tool</title>
@@ -34,6 +34,27 @@
       <guid isPermaLink="true">https://metacheckpro.com/open-graph-validator-guide</guid>
       <pubDate>Sun, 13 Dec 2026 17:30:00 GMT</pubDate>
       <description>Required og:title, og:description, og:image, and twitter:card tags for clean social previews across LinkedIn, Facebook, X, WhatsApp, and Slack.</description>
+    </item>
+    <item>
+      <title>Meta Description Length: How Many Characters?</title>
+      <link>https://metacheckpro.com/meta-description-length</link>
+      <guid isPermaLink="true">https://metacheckpro.com/meta-description-length</guid>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 GMT</pubDate>
+      <description>Recommended meta description length for desktop and mobile Google results, with examples.</description>
+    </item>
+    <item>
+      <title>Title Tag Length: Characters vs. Pixels</title>
+      <link>https://metacheckpro.com/title-tag-length</link>
+      <guid isPermaLink="true">https://metacheckpro.com/title-tag-length</guid>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 GMT</pubDate>
+      <description>Why title tag length is measured in pixels, with a safe character target and examples.</description>
+    </item>
+    <item>
+      <title>Twitter (X) Card Meta Tags: Setup Guide</title>
+      <link>https://metacheckpro.com/twitter-card-validator-guide</link>
+      <guid isPermaLink="true">https://metacheckpro.com/twitter-card-validator-guide</guid>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 GMT</pubDate>
+      <description>How to set twitter:card, image tags, and Open Graph fallbacks, with a pre-share checklist.</description>
     </item>
   </channel>
 </rss>

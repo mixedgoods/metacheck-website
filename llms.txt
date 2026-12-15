@@ -7,6 +7,10 @@
 - [SERP Preview & Truncation Length Guide](https://metacheckpro.com/serp-preview-guide): Exact character and pixel width guidelines (40-60 chars / ~580 px titles; 120-160 chars / ~920 px descriptions) so Google search snippets don't truncate mid-phrase.
 - [Open Graph & Twitter Card Validator Guide](https://metacheckpro.com/open-graph-validator-guide): Complete `og:title`, `og:description`, `og:image` (1200x630), `og:url`, and `twitter:card` specifications plus social cache refresh steps.
 
+- [Meta Description Length Guide](https://metacheckpro.com/meta-description-length): Recommended meta description length (about 120-160 characters), why Google truncates by pixels, and good vs. too-long examples.
+- [Title Tag Length Guide](https://metacheckpro.com/title-tag-length): Title tag length in characters vs. pixels (about 580 px desktop), with examples.
+- [Twitter (X) Card Meta Tags Guide](https://metacheckpro.com/twitter-card-validator-guide): How to set twitter:card, image tags, and Open Graph fallbacks, plus a pre-share checklist.
+
 ## Policies & Feeds
 - [Privacy Policy](https://metacheckpro.com/privacy-policy)
 - [Terms of Service](https://metacheckpro.com/terms)

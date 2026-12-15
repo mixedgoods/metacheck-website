@@ -23,6 +23,9 @@ const INDEXABLE_HTML = [
   "meta-tag-checklist.html",
   "serp-preview-guide.html",
   "open-graph-validator-guide.html",
+  "meta-description-length.html",
+  "title-tag-length.html",
+  "twitter-card-validator-guide.html",
   "privacy-policy.html",
   "terms.html",
 ];

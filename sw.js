@@ -1,9 +1,12 @@
-const CACHE_NAME = "metacheck-v4";
+const CACHE_NAME = "metacheck-v5";
 const PRECACHE_URLS = [
   "/",
   "/meta-tag-checklist",
   "/serp-preview-guide",
   "/open-graph-validator-guide",
+  "/meta-description-length",
+  "/title-tag-length",
+  "/twitter-card-validator-guide",
   "/styles.min.css?v=20261214a",
   "/script.min.js?v=20261214a",
   "/favicon.svg"
