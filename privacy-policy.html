@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — MetaCheck</title>
-  <meta name="description" content="Privacy Policy for MetaCheck Pro and the MetaCheck Chrome extension.">
+  <meta name="description" content="Privacy Policy for MetaCheck Pro, the MetaCheck Chrome extension, the web URL scanner, and Live AI SEO Coach.">
   <link rel="canonical" href="https://metacheckpro.com/privacy-policy">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MetaCheck">
   <meta property="og:title" content="Privacy Policy — MetaCheck">
-  <meta property="og:description" content="Privacy Policy for MetaCheck Pro and the MetaCheck Chrome extension.">
+  <meta property="og:description" content="Privacy Policy for MetaCheck Pro, the Chrome extension, URL scanner, and Live AI Coach.">
   <meta property="og:url" content="https://metacheckpro.com/privacy-policy">
   <meta property="og:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
+  <link rel="stylesheet" href="/styles.min.css?v=20261217a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy — MetaCheck","url":"https://metacheckpro.com/privacy-policy"}</script>
 </head>
 <body>
@@ -26,8 +27,8 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="/#compare">Why MetaCheck</a>
-        <a href="/#features">Features</a>
+        <a href="/#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="/#pricing">Pricing</a>
       </nav>
 
@@ -50,41 +51,51 @@
           <span id="theme-toggle-label">Light</span>
         </button>
 
-        <button type="button" class="btn-primary btn-header btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+        <a class="btn-primary btn-header" href="/live-audit">Live AI Audit</a>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1" class="legal-main">
     <div class="container legal-container">
-      <a class="back-link" href="/">← Back to MetaCheck</a>
+      <a class="back-link" href="/">&larr; Back to MetaCheck</a>
 
       <h1>Privacy Policy</h1>
       <p class="legal-updated">Last updated: December 17, 2026</p>
 
       <section class="legal-section">
-        <h2>1. MetaCheck Chrome Extension — Data Read Locally</h2>
-        <p>When you click the MetaCheck toolbar icon (or press <code>Alt+Shift+M</code>), the extension inspects only the currently active tab's DOM metadata—specifically the page URL, <code>&lt;title&gt;</code>, meta description, canonical link, <code>robots</code>, <code>viewport</code>, <code>html[lang]</code>, Open Graph (<code>og:*</code>) and Twitter/X (<code>twitter:*</code>) tags, JSON-LD structured data, H1–H6 headings, link counts/protocols, image <code>alt</code> attributes, and visible word count. All analysis, previews, and optional on-page issue highlights run strictly inside your browser. Page HTML, metadata, and browsing history are never sent to MetaCheck servers or third parties.</p>
+        <h2>1. MetaCheck Chrome Extension &mdash; Data Read Locally</h2>
+        <p>When you click the MetaCheck toolbar icon (or press <code>Alt+Shift+M</code>), the extension inspects only the currently active tab&rsquo;s DOM metadata&mdash;specifically the page URL, <code>&lt;title&gt;</code>, meta description, canonical link, <code>robots</code>, <code>viewport</code>, <code>html[lang]</code>, Open Graph (<code>og:*</code>) and Twitter/X (<code>twitter:*</code>) tags, JSON-LD structured data, H1&ndash;H6 headings, link counts/protocols, image <code>alt</code> attributes, and visible word count. All analysis, previews, and optional on-page issue highlights run strictly inside your browser. Page HTML, metadata, and browsing history are never sent from the extension to MetaCheck servers or third parties.</p>
       </section>
 
       <section class="legal-section">
         <h2>2. Data Stored Locally</h2>
-        <p>The MetaCheck extension stores your optional MetaCheck Pro license key in <code>chrome.storage.local</code> so you stay signed in between sessions, and (when Pro is active) stores local scan history summaries strictly on your device. You can remove your license key at any time using the "Sign out key" button inside the extension, or by uninstalling the extension. The MetaCheckPro.com website uses browser <code>localStorage</code> only to remember your light/dark theme preference and does not load third-party advertising trackers.</p>
+        <p>The MetaCheck extension stores your optional MetaCheck Pro or Agency license key in <code>chrome.storage.local</code> so you stay signed in between sessions, and (when Pro/Agency is active) stores local scan history summaries strictly on your device. You can remove your license key at any time using &ldquo;Sign out key&rdquo; inside the extension. The MetaCheckPro.com website uses browser <code>localStorage</code> only to remember your light/dark theme preference and local checker drafts.</p>
       </section>
 
       <section class="legal-section">
-        <h2>3. Optional Pro License &amp; Payments</h2>
-        <p>If you enter a MetaCheck Pro license key or choose to upgrade to Pro, the extension communicates solely with MetaCheck's licensing API (<code>metacheck-api.shawnmontgomery970.workers.dev</code>) hosted on Cloudflare Workers &amp; D1 over HTTPS to verify whether your subscription is active or to open an external Stripe Checkout session. Payment details, billing information, and subscription records are processed directly by Stripe under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's Privacy Policy</a>. We store only your email address, subscription status, Stripe customer/subscription identifiers, and issued license key—never payment card numbers. License delivery emails (when configured) are sent via Resend.</p>
+        <h2>3. Web URL Scanner, Waitlist &amp; Cookieless Aggregate Counts</h2>
+        <p>If you submit a public URL in the website&rsquo;s Paste-Any-URL scanner, that URL is sent to our Cloudflare Worker (<code>metacheck-api</code>) solely to fetch and parse its public HTML metadata in real time; we do not store fetched HTML or scanned URLs. If you voluntarily submit your email address to our early-access waitlist, we store your email and selected plan interest in Cloudflare D1 solely to notify you about MetaCheck launch availability; you may unsubscribe or request deletion at any time. To understand which pages and tools are useful, MetaCheckPro.com logs anonymous, cookieless daily aggregate event counts (event type, page path, and date)&mdash;we do not set analytics cookies, do not store IP addresses, and do not load third-party ad trackers.</p>
       </section>
 
       <section class="legal-section">
-        <h2>4. Data Sharing &amp; Limited Use</h2>
+        <h2>4. Optional Live AI Coach (<code>/live-audit</code>)</h2>
+        <p>Live AI Audit sessions on <code>metacheckpro.com/live-audit</code> are strictly opt-in, user-initiated, and capped at 5 minutes. When you explicitly start a session and grant browser permission, microphone audio and (only if you click Share Screen) 1 FPS screen frames stream directly from your browser to Google&rsquo;s Gemini Live API over WebRTC using short-lived ephemeral tokens minted by our backend with <code>store: false</code>. MetaCheck does not record or store your audio or screen video; our backend records only aggregate monthly session seconds tied to your license key to enforce plan allowances.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Optional Paid Licenses &amp; Payments</h2>
+        <p>If you subscribe to MetaCheck Pro or Agency, payments and billing details are processed directly by Stripe under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe&rsquo;s Privacy Policy</a>. We store only your email address, subscription tier/status, Stripe customer/subscription IDs, and issued license key&mdash;never payment card numbers. License delivery emails (when enabled) are sent via Resend.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. Data Sharing &amp; Limited Use</h2>
         <p>We do not sell, rent, or transfer user data to third parties, do not use user data for targeted advertising, and do not use user data to determine creditworthiness or for lending purposes.</p>
       </section>
 
       <section class="legal-section">
-        <h2>5. Contact &amp; Deletion Requests</h2>
-        <p>For privacy questions or to request deletion of your license record, email <a href="mailto:hello@metacheckpro.com">hello@metacheckpro.com</a>.</p>
+        <h2>7. Contact &amp; Deletion Requests</h2>
+        <p>For privacy questions or to request deletion of your waitlist or license record, email <a href="mailto:hello@metacheckpro.com">hello@metacheckpro.com</a>.</p>
       </section>
     </div>
   </main>
@@ -97,15 +108,17 @@
           <span>MetaCheck</span>
         </a>
         <div class="footer-links">
+          <a href="/live-audit">Live AI Audit</a>
+          <a href="/meta-tag-checklist">Checklist</a>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="mailto:hello@metacheckpro.com">hello@metacheckpro.com</a>
         </div>
       </div>
-      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+      <p class="footer-disclaimer">&copy; 2026 MetaCheck (Apex Local Labs). All rights reserved. MetaCheck is an independent tool and is not affiliated with Google.</p>
     </div>
   </footer>
 
-  <script src="/script.min.js?v=20261214a"></script>
+  <script src="/script.min.js?v=20261217a"></script>
 </body>
 </html>

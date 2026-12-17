@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Open Graph &amp; Twitter Card Validator Guide (1200x630) | MetaCheck</title>
-  <meta name="description" content="Complete Open Graph validator reference covering og:title, og:description, og:image (1200x630), og:url, and twitter:card tags for LinkedIn, X, Facebook, and Slack.">
+  <title>Open Graph &amp; Twitter Card Validator Guide | MetaCheck</title>
+  <meta name="description" content="Open Graph validator guide for og:title, og:description, og:image (1200x630), og:url, and twitter:card tags across LinkedIn, X, Facebook, and Slack.">
   <link rel="canonical" href="https://metacheckpro.com/open-graph-validator-guide">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MetaCheck">
-  <meta property="og:title" content="Open Graph &amp; Twitter Card Validator Guide (1200x630) | MetaCheck">
-  <meta property="og:description" content="Fix broken social share previews with exact Open Graph and Twitter Card markup.">
+  <meta property="og:title" content="Open Graph &amp; Twitter Card Validator Guide | MetaCheck">
+  <meta property="og:description" content="Fix broken social share previews with exact Open Graph and Twitter Card markup, platform fallback rules, and cache refresh links.">
   <meta property="og:url" content="https://metacheckpro.com/open-graph-validator-guide">
   <meta property="og:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
+  <link rel="stylesheet" href="/styles.min.css?v=20261217a">
   <script type="application/ld+json">
   [
     {
@@ -22,7 +22,7 @@
       "@type": "Article",
       "headline": "Open Graph & Twitter Card Validator Guide (1200x630 Specs)",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-17",
       "author": { "@type": "Organization", "name": "MetaCheck" },
       "publisher": { "@type": "Organization", "name": "MetaCheck", "url": "https://metacheckpro.com/" },
       "mainEntityOfPage": "https://metacheckpro.com/open-graph-validator-guide"
@@ -44,7 +44,23 @@
           "name": "What size should og:image be for social media link previews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use 1200x630 pixels (1.91:1 aspect ratio) in PNG, JPG, or WebP format served over an absolute HTTPS URL under 5 MB so Facebook, LinkedIn, X, WhatsApp, and Slack render a crisp large preview card."
+            "text": "Use 1200x630 pixels (1.91:1 aspect ratio) in PNG, JPG, or WebP format served over an absolute HTTPS URL under 5 MB (and ideally under 300 KB for fast unfurling on WhatsApp and Slack)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my og:image not showing on LinkedIn, Slack, or X?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common causes are relative image paths like /og.png instead of https://..., missing og:image:width and og:image:height on first share, robots.txt or Cloudflare bot rules blocking social crawlers, oversized files, or stale platform caches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Slack and Discord fall back to the HTML title tag if og:title is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often no—or they render only a bare URL without a rich preview card. Always declare explicit og:title, og:description, and og:image tags on every shareable page."
           }
         }
       ]
@@ -61,10 +77,10 @@
         <span>MetaCheck</span>
       </a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="/#live-checker">Live Checker</a>
+        <a href="/#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="/meta-tag-checklist">Checklist</a>
         <a href="/serp-preview-guide">SERP Guide</a>
-        <a href="/open-graph-validator-guide">Open Graph</a>
       </nav>
       <div class="header-actions">
         <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">
@@ -78,7 +94,8 @@
     </div>
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <div class="mobile-drawer-links">
-        <a href="/#live-checker">Live Checker</a>
+        <a href="/#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="/meta-tag-checklist">Meta Tag Checklist</a>
         <a href="/serp-preview-guide">SERP Preview Guide</a>
         <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -93,11 +110,11 @@
           <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Open Graph Guide</span>
         </nav>
         <h1>Open Graph &amp; Twitter Card Validator Guide</h1>
-        <p class="legal-updated">Last updated <time datetime="2026-12-13">Dec 13, 2026</time></p>
+        <p class="legal-updated">Last updated <time datetime="2026-12-17">Dec 17, 2026</time></p>
 
         <section class="legal-section">
           <h2>Quick Answer: Required Tags for Rich Social Link Cards</h2>
-          <p>Every shared page needs <code>og:title</code>, <code>og:description</code>, `og:type`, <code>og:url</code>, and an absolute HTTPS <code>og:image</code> sized at <code>1200&times;630</code> pixels, paired with `&lt;meta name="twitter:card" content="summary_large_image"&gt;`. Missing <code>og:image</code> or using a relative image URL causes plain-text previews in Slack, LinkedIn, and X.</p>
+          <p>Every shareable page needs <code>og:title</code>, <code>og:description</code>, <code>og:type</code>, <code>og:url</code>, and an absolute HTTPS <code>og:image</code> sized at <strong>1200&times;630 pixels</strong>, paired with <code>&lt;meta name="twitter:card" content="summary_large_image"&gt;</code>. Adding <code>og:image:width</code>, <code>og:image:height</code>, and <code>og:image:alt</code> ensures crawlers render the full card on the very first share instead of waiting for a second scrape.</p>
         </section>
 
         <section class="legal-section">
@@ -105,29 +122,72 @@
           <div class="ref-table-wrap">
             <table class="ref-table">
               <thead>
-                <tr><th>Property / Name</th><th>Expected Value</th><th>Platform Coverage</th></tr>
+                <tr><th>Property / Name</th><th>Recommended Value</th><th>Platform Coverage</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>og:title</strong></td><td>Up to 60&ndash;70 chars</td><td>Facebook, LinkedIn, Slack, Discord, WhatsApp</td></tr>
-                <tr><td><strong>og:description</strong></td><td>110&ndash;160 chars</td><td>All social and chat unfurlers</td></tr>
-                <tr><td><strong>og:image</strong></td><td>Absolute HTTPS <code>1200&times;630</code> PNG/JPG/WebP</td><td>Large rich preview card across social feeds</td></tr>
-                <tr><td><strong>twitter:card</strong></td><td><code>summary_large_image</code></td><td>X / Twitter large image link card</td></tr>
+                <tr><td><strong>og:title</strong></td><td>40&ndash;60 chars (no site boilerplate needed)</td><td>Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage</td></tr>
+                <tr><td><strong>og:description</strong></td><td>110&ndash;160 chars (max 200)</td><td>All social and chat unfurlers</td></tr>
+                <tr><td><strong>og:image</strong></td><td>Absolute HTTPS <code>1200&times;630</code> PNG/JPG/WebP (&lt;300 KB ideal)</td><td>Large rich preview card across social feeds</td></tr>
+                <tr><td><strong>og:image:width / height</strong></td><td><code>1200</code> and <code>630</code></td><td>Lets Meta &amp; LinkedIn size the card on the first share</td></tr>
+                <tr><td><strong>og:url</strong></td><td>Exact canonical HTTPS URL</td><td>Consolidates share counts and prevents duplicate scrapes</td></tr>
+                <tr><td><strong>twitter:card</strong></td><td><code>summary_large_image</code> (or <code>summary</code>)</td><td>X / Twitter large image link card</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <section class="legal-section">
+          <h2>Copy-Paste Open Graph &amp; X Card Markup</h2>
+          <pre class="checker-code-pre">&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:site_name" content="Your Brand"&gt;
+&lt;meta property="og:title" content="Clear Benefit-Focused Page Headline"&gt;
+&lt;meta property="og:description" content="One concise 120-160 character summary explaining why someone in Slack, LinkedIn, or X should click."&gt;
+&lt;meta property="og:url" content="https://yourdomain.com/page-slug"&gt;
+&lt;meta property="og:image" content="https://yourdomain.com/og-image.png"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta property="og:image:alt" content="Short visual description of the share card"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;meta name="twitter:title" content="Clear Benefit-Focused Page Headline"&gt;
+&lt;meta name="twitter:description" content="One concise 120-160 character summary for X feeds."&gt;
+&lt;meta name="twitter:image" content="https://yourdomain.com/og-image.png"&gt;</pre>
+        </section>
+
+        <section class="legal-section">
+          <h2>Platform Fallback Rules (Why Slack Breaks When Facebook Works)</h2>
+          <p>Not every platform resolves missing meta tags the same way:</p>
+          <ul class="legal-list">
+            <li><strong>Facebook &amp; LinkedIn:</strong> Read <code>og:*</code> first, then fall back to <code>twitter:*</code> or plain HTML <code>&lt;title&gt;</code> / <code>meta[name="description"]</code>. LinkedIn strongly prefers PNG or JPG over SVG (SVG <code>og:image</code> files are ignored).</li>
+            <li><strong>X / Twitter:</strong> Checks <code>twitter:card</code> first, then <code>twitter:title</code> / <code>twitter:description</code> / <code>twitter:image</code>, falling back to Open Graph tags if Twitter-specific tags are omitted.</li>
+            <li><strong>Slack, Discord &amp; Telegram:</strong> Require explicit <code>og:*</code> or <code>twitter:*</code> tags to render a rich link unfurl. If a page only has a bare <code>&lt;title&gt;</code>, chat apps typically display an unstyled plain link.</li>
+            <li><strong>WhatsApp &amp; iMessage:</strong> Enforce strict fetch timeouts and file-size ceilings; compress heavy PNG cards under 300 KB (for example with <a href="https://kblimit.com/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">KBLimit</a>) so thumbnails load reliably on mobile data.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6 Common Bugs That Break Social Cards</h2>
+          <ul class="legal-list">
+            <li><strong>Relative image URLs:</strong> Writing <code>content="/og-image.png"</code> instead of <code>https://yourdomain.com/og-image.png</code> fails in multiple unfurlers.</li>
+            <li><strong>Client-side JS tag injection:</strong> Social crawlers rarely execute React/Vue client bundles. Render Open Graph tags in server HTML or static build output.</li>
+            <li><strong>Zero-width characters or blank content:</strong> Empty <code>content=""</code> tags emitted by CMS plugins can override valid fallbacks.</li>
+            <li><strong>SVG or WebP compatibility traps:</strong> Never use <code>.svg</code> for <code>og:image</code>; stick to <code>.png</code> or <code>.jpg</code> for universal support.</li>
+            <li><strong>Blocked bot user agents:</strong> Aggressive WAF or Bot Fight Mode rules can return HTTP 403 to <code>facebookexternalhit</code>, <code>LinkedInBot</code>, <code>Twitterbot</code>, or <code>Slackbot</code>.</li>
+            <li><strong>Mismatched <code>og:url</code> and canonical:</strong> Pointing <code>og:url</code> to a staging domain or homepage forces crawlers to scrape the wrong URL.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
           <h2>Refreshing Cached Social Previews</h2>
-          <p>Social crawlers cache Open Graph metadata aggressively. After updating <code>og:image</code> or <code>og:title</code>, append a cache-busting filename or run the official LinkedIn Post Inspector and Meta Sharing Debugger to force an immediate re-scrape.</p>
+          <p>Social networks cache Open Graph images and headlines for days. After updating your tags, either bump the image filename (for example <code>og-image-v2.png</code>) or trigger a manual re-scrape in the official platform debuggers: <strong>LinkedIn Post Inspector</strong>, <strong>Meta Sharing Debugger</strong>, and posting a test link in a private Slack or X draft. Before you share publicly, run your URL through <a href="/#live-checker" style="color:var(--accent);text-decoration:underline;">MetaCheck&rsquo;s free live validator</a> to compare FB/LinkedIn, X, and Slack previews side by side.</p>
         </section>
       </div>
 
       <aside class="article-rail">
         <div class="card">
           <h3>Check Your Social Card</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Validate <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, and <code>twitter:card</code> tags in seconds.</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Scan any live URL and toggle FB/LinkedIn, X/Twitter, and Slack/Discord previews instantly.</p>
           <a class="btn-primary" style="width:100%;margin-top:0.75rem;" href="/#live-checker">Open OG Validator</a>
+          <a class="btn-outline" style="width:100%;margin-top:0.55rem;" href="/live-audit">Try Live AI Coach</a>
           <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0;">
           <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
             <a href="/twitter-card-validator-guide">Twitter (X) Card Setup Guide &rarr;</a>
@@ -147,6 +207,7 @@
           <span>MetaCheck</span>
         </a>
         <div class="footer-links">
+          <a href="/live-audit">Live AI Audit</a>
           <a href="/meta-tag-checklist">Meta Tag Checklist</a>
           <a href="/serp-preview-guide">SERP Preview Guide</a>
           <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -154,9 +215,9 @@
           <a href="/terms">Terms of Service</a>
         </div>
       </div>
-      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+      <p class="footer-disclaimer">&copy; 2026 MetaCheck (Apex Local Labs). All rights reserved. MetaCheck is an independent tool and is not affiliated with Google.</p>
     </div>
   </footer>
-  <script src="/script.min.js?v=20261214a"></script>
+  <script src="/script.min.js?v=20261217a"></script>
 </body>
 </html>

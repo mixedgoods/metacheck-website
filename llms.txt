@@ -1,15 +1,17 @@
 # MetaCheck
-> Browser-local SEO meta tag analyzer, live Desktop & Mobile Google SERP snippet preview tool, Open Graph validator, and forthcoming Chrome extension. Zero login required.
+> Live URL SEO meta tag analyzer, Desktop & Mobile Google SERP simulator, FB/X/Slack Open Graph validator, Live AI Voice & Screen SEO Coach, and companion Chrome/Edge extension.
 
-## Core Web Tools & Pages
-- [MetaCheck Home & Live Web Meta Tag Checker](https://metacheckpro.com/): Run an instant 0-100 SEO meta tag audit in your browser, preview Desktop (~580px) and Mobile (~360px) Google SERP snippets, inspect Open Graph social cards, and copy corrected HTML tags. Chrome extension launching soon.
-- [Pre-Publish Meta Tag Checklist](https://metacheckpro.com/meta-tag-checklist): Copy-paste HTML `<head>` boilerplate and pre-launch checklist covering `<title>`, `<meta name="description">`, canonical URLs, Open Graph, Twitter Cards, robots directives, and H1 hierarchy.
-- [SERP Preview & Truncation Length Guide](https://metacheckpro.com/serp-preview-guide): Exact character and pixel width guidelines (40-60 chars / ~580 px titles; 120-160 chars / ~920 px descriptions) so Google search snippets don't truncate mid-phrase.
-- [Open Graph & Twitter Card Validator Guide](https://metacheckpro.com/open-graph-validator-guide): Complete `og:title`, `og:description`, `og:image` (1200x630), `og:url`, and `twitter:card` specifications plus social cache refresh steps.
+## Core Web Tools & Pricing
+- [MetaCheck Home & Live URL Meta Tag Checker](https://metacheckpro.com/): Free ($0) live URL and local meta tag audit, 0-100 SEO score, Desktop (~580px) and Mobile (~360px) SERP previews, FB/LinkedIn, X, and Slack/Discord social cards, robots/JSON-LD checks, and copy-ready HTML fixes.
+- [MetaCheck Live AI Voice & Screen SEO Coach](https://metacheckpro.com/live-audit): Real-time WebRTC voice and 1 FPS screen-share SEO auditing powered by Gemini Live. Included in Pro ($29/mo or $249/yr · 60 min/mo on Gemini Live 1) and Agency ($79/mo or $690/yr · 200 min/mo including Gemini Live Duplex 1).
 
-- [Meta Description Length Guide](https://metacheckpro.com/meta-description-length): Recommended meta description length (about 120-160 characters), why Google truncates by pixels, and good vs. too-long examples.
-- [Title Tag Length Guide](https://metacheckpro.com/title-tag-length): Title tag length in characters vs. pixels (about 580 px desktop), with examples.
-- [Twitter (X) Card Meta Tags Guide](https://metacheckpro.com/twitter-card-validator-guide): How to set twitter:card, image tags, and Open Graph fallbacks, plus a pre-share checklist.
+## Guides & References
+- [Pre-Publish Meta Tag Checklist](https://metacheckpro.com/meta-tag-checklist): Copy-paste HTML `<head>` boilerplate and 9-point pre-launch checklist covering `<title>`, `<meta name="description">`, canonicals, robots, JSON-LD, Open Graph, Twitter Cards, and H1 hierarchy.
+- [Google SERP Preview & Snippet Length Guide](https://metacheckpro.com/serp-preview-guide): Desktop (~580px) vs. mobile (~360px) pixel and character limits, before/after examples, and why Google rewrites titles.
+- [Open Graph & Twitter Card Validator Guide](https://metacheckpro.com/open-graph-validator-guide): Complete `og:title`, `og:description`, `og:image` (1200x630), `og:url`, and `twitter:card` specs, platform fallback rules, and cache refresh steps.
+- [Meta Description Length Guide](https://metacheckpro.com/meta-description-length): Recommended meta description length (120-160 characters), pixel truncation, and examples.
+- [Title Tag Length Guide](https://metacheckpro.com/title-tag-length): Title tag length in characters vs. pixels (~580px desktop), with examples.
+- [Twitter (X) Card Meta Tags Guide](https://metacheckpro.com/twitter-card-validator-guide): How to set `twitter:card`, image tags, and Open Graph fallbacks.
 
 ## Policies & Feeds
 - [Privacy Policy](https://metacheckpro.com/privacy-policy)

@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pre-Publish SEO Meta Tag Checklist &amp; HTML Head Guide | MetaCheck</title>
-  <meta name="description" content="Complete pre-publish SEO meta tag checklist with copy-paste HTML head boilerplate for title tags, meta descriptions, canonicals, Open Graph, and H1 hierarchy.">
+  <title>Pre-Publish SEO Meta Tag Checklist &amp; Guide | MetaCheck</title>
+  <meta name="description" content="Complete pre-publish SEO meta tag checklist with copy-paste HTML head boilerplate for title tags, meta descriptions, canonicals, Open Graph, JSON-LD, and H1s.">
   <link rel="canonical" href="https://metacheckpro.com/meta-tag-checklist">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MetaCheck">
-  <meta property="og:title" content="Pre-Publish SEO Meta Tag Checklist &amp; HTML Head Guide | MetaCheck">
-  <meta property="og:description" content="Verify every critical SEO meta tag, canonical URL, and social card tag before deploying a page.">
+  <meta property="og:title" content="Pre-Publish SEO Meta Tag Checklist &amp; Guide | MetaCheck">
+  <meta property="og:description" content="Verify every critical SEO meta tag, canonical URL, robots directive, JSON-LD block, and social card before deploying a page.">
   <meta property="og:url" content="https://metacheckpro.com/meta-tag-checklist">
   <meta property="og:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
+  <link rel="stylesheet" href="/styles.min.css?v=20261217a">
   <script type="application/ld+json">
   [
     {
@@ -22,7 +22,7 @@
       "@type": "Article",
       "headline": "Pre-Publish SEO Meta Tag Checklist & HTML Head Boilerplate",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-17",
       "author": { "@type": "Organization", "name": "MetaCheck" },
       "publisher": { "@type": "Organization", "name": "MetaCheck", "url": "https://metacheckpro.com/" },
       "mainEntityOfPage": "https://metacheckpro.com/meta-tag-checklist"
@@ -44,7 +44,23 @@
           "name": "Which HTML meta tags are mandatory before publishing a new page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every public page should ship with a unique 40-60 character title tag, a 120-160 character meta description, a self-referencing HTTPS canonical link, Open Graph title/description/image tags, a Twitter card tag, and a single matching H1 heading."
+            "text": "Every public page should ship with a unique 40-60 character title tag, a 120-160 character meta description, a self-referencing HTTPS canonical link, an indexable robots directive, a responsive viewport tag, html lang, Open Graph and Twitter card tags, valid JSON-LD schema, and a single matching H1 heading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the meta keywords tag still matter for Google SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google has ignored meta name='keywords' for web search rankings for over a decade. Focus on title, meta description, canonical, robots, headings, and structured data instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most dangerous pre-launch meta tag mistake?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Accidentally shipping a staging meta name='robots' content='noindex' tag or a canonical URL pointing to a preview domain—either one prevents Google from indexing your live page."
           }
         }
       ]
@@ -61,8 +77,8 @@
         <span>MetaCheck</span>
       </a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="/#live-checker">Live Checker</a>
-        <a href="/meta-tag-checklist">Checklist</a>
+        <a href="/#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="/serp-preview-guide">SERP Guide</a>
         <a href="/open-graph-validator-guide">Open Graph</a>
       </nav>
@@ -78,7 +94,8 @@
     </div>
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <div class="mobile-drawer-links">
-        <a href="/#live-checker">Live Checker</a>
+        <a href="/#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="/meta-tag-checklist">Meta Tag Checklist</a>
         <a href="/serp-preview-guide">SERP Preview Guide</a>
         <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -93,11 +110,11 @@
           <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Meta Tag Checklist</span>
         </nav>
         <h1>Pre-Publish SEO Meta Tag Checklist</h1>
-        <p class="legal-updated">Last updated <time datetime="2026-12-13">Dec 13, 2026</time></p>
+        <p class="legal-updated">Last updated <time datetime="2026-12-17">Dec 17, 2026</time></p>
 
         <section class="legal-section">
           <h2>Quick Answer: Mandatory Head Tags Before Launch</h2>
-          <p>Every indexable web page needs a unique 40&ndash;60 character <code>&lt;title&gt;</code>, a 120&ndash;160 character `&lt;meta name="description"&gt;`, a self-referencing HTTPS `&lt;link rel="canonical"&gt;`, complete Open Graph and Twitter Card tags (<code>1200&times;630</code> image), and exactly one primary <code>&lt;h1&gt;</code> heading matching the page intent.</p>
+          <p>Every indexable web page needs a unique 40&ndash;60 character <code>&lt;title&gt;</code>, a 120&ndash;160 character <code>&lt;meta name="description"&gt;</code>, a self-referencing HTTPS <code>&lt;link rel="canonical"&gt;</code>, a clean <code>robots</code> directive (never accidental <code>noindex</code>), responsive <code>viewport</code> and <code>&lt;html lang&gt;</code> attributes, complete Open Graph and Twitter Card tags (<code>1200&times;630</code> image), valid JSON-LD schema, and exactly one primary <code>&lt;h1&gt;</code> heading matching the page intent.</p>
         </section>
 
         <section class="legal-section">
@@ -108,12 +125,15 @@
                 <tr><th>Check Item</th><th>Target Standard</th><th>Common Mistake</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Title Tag</strong></td><td>40&ndash;60 chars, primary keyword first</td><td>Duplicate titles or keyword stuffing past 65 chars</td></tr>
-                <tr><td><strong>Meta Description</strong></td><td>120&ndash;160 chars, clear action/benefit</td><td>Leaving CMS default blank or exceeding 170 chars</td></tr>
-                <tr><td><strong>Canonical Tag</strong></td><td>Exact self-referencing HTTPS URL</td><td>Pointing staging/HTTP URLs or canonicalizing all pages to `/`</td></tr>
-                <tr><td><strong>Viewport &amp; Charset</strong></td><td>`UTF-8` + `width=device-width, initial-scale=1`</td><td>Missing viewport tag causing mobile usability warnings</td></tr>
-                <tr><td><strong>Open Graph Tags</strong></td><td><code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>og:url</code></td><td>Relative `/og.png` path instead of absolute `https://` URL</td></tr>
-                <tr><td><strong>Heading Hierarchy</strong></td><td>1 <code>&lt;h1&gt;</code> then sequential `&lt;h2&gt;` / `&lt;h3&gt;`</td><td>Using multiple <code>&lt;h1&gt;</code> tags or skipping `H1 &rarr; H4`</td></tr>
+                <tr><td><strong>1. Title Tag</strong></td><td>40&ndash;60 chars (~580 px), primary keyword first</td><td>Duplicate template titles or truncation past 65 chars</td></tr>
+                <tr><td><strong>2. Meta Description</strong></td><td>120&ndash;160 chars, core hook in first 120 chars</td><td>Leaving CMS default blank or exceeding 170 chars</td></tr>
+                <tr><td><strong>3. Canonical Tag</strong></td><td>Exact self-referencing HTTPS URL</td><td>Pointing to staging/HTTP URLs or canonicalizing all pages to <code>/</code></td></tr>
+                <tr><td><strong>4. Robots Directive</strong></td><td>Omitted or <code>index, follow</code> on public pages</td><td>Forgetting to remove staging <code>noindex</code> before launch</td></tr>
+                <tr><td><strong>5. Viewport, Charset &amp; Lang</strong></td><td><code>UTF-8</code>, <code>width=device-width, initial-scale=1</code>, <code>lang="en"</code></td><td>Missing viewport tag causing mobile usability penalties</td></tr>
+                <tr><td><strong>6. Open Graph Tags</strong></td><td><code>og:title</code>, <code>og:description</code>, <code>og:image</code> (1200&times;630), <code>og:url</code></td><td>Relative <code>/og.png</code> path instead of absolute <code>https://</code> URL</td></tr>
+                <tr><td><strong>7. Twitter / X Card</strong></td><td><code>summary_large_image</code> + image &amp; alt text</td><td>Omitting <code>twitter:card</code> or shipping broken relative image paths</td></tr>
+                <tr><td><strong>8. JSON-LD Structured Data</strong></td><td>Valid JSON parsing with accurate <code>@type</code></td><td>Trailing commas or unescaped quotes breaking rich results</td></tr>
+                <tr><td><strong>9. Headings &amp; Image Alt</strong></td><td>1 <code>&lt;h1&gt;</code>, sequential <code>H1&rarr;H2&rarr;H3</code>, descriptive <code>alt</code></td><td>Multiple <code>&lt;h1&gt;</code> tags, skipped <code>H1&rarr;H4</code>, or missing <code>alt</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -121,25 +141,57 @@
 
         <section class="legal-section">
           <h2>Copy-Paste Production HTML Head Boilerplate</h2>
-          <pre class="checker-code-pre">&lt;meta charset="UTF-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-&lt;title&gt;Primary Keyword &amp; Benefit | Brand Name&lt;/title&gt;
-&lt;meta name="description" content="Concise 120-160 character summary explaining what visitors get on this page."&gt;
-&lt;link rel="canonical" href="https://yourdomain.com/page-slug/"&gt;
-&lt;meta property="og:type" content="website"&gt;
-&lt;meta property="og:title" content="Primary Keyword &amp; Benefit | Brand Name"&gt;
-&lt;meta property="og:description" content="Concise 120-160 character summary explaining what visitors get on this page."&gt;
-&lt;meta property="og:url" content="https://yourdomain.com/page-slug/"&gt;
-&lt;meta property="og:image" content="https://yourdomain.com/og-image.png"&gt;
-&lt;meta name="twitter:card" content="summary_large_image"&gt;</pre>
+          <p>Drop this baseline into your template and swap in page-specific titles, descriptions, canonical URLs, and schema fields:</p>
+          <pre class="checker-code-pre">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Primary Keyword &amp; Benefit | Brand Name&lt;/title&gt;
+  &lt;meta name="description" content="Concise 120-160 character summary explaining what visitors get on this page."&gt;
+  &lt;link rel="canonical" href="https://yourdomain.com/page-slug"&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  &lt;meta property="og:site_name" content="Brand Name"&gt;
+  &lt;meta property="og:title" content="Primary Keyword &amp; Benefit | Brand Name"&gt;
+  &lt;meta property="og:description" content="Concise 120-160 character summary explaining what visitors get on this page."&gt;
+  &lt;meta property="og:url" content="https://yourdomain.com/page-slug"&gt;
+  &lt;meta property="og:image" content="https://yourdomain.com/og-image.png"&gt;
+  &lt;meta property="og:image:width" content="1200"&gt;
+  &lt;meta property="og:image:height" content="630"&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+  &lt;script type="application/ld+json"&gt;
+  {"@context":"https://schema.org","@type":"WebPage","name":"Primary Keyword &amp; Benefit","url":"https://yourdomain.com/page-slug"}
+  &lt;/script&gt;
+&lt;/head&gt;</pre>
+        </section>
+
+        <section class="legal-section">
+          <h2>Tags You Can Safely Skip</h2>
+          <p>Avoid cluttering <code>&lt;head&gt;</code> with obsolete directives that add bytes without ranking benefit:</p>
+          <ul class="legal-list">
+            <li><strong><code>meta name="keywords"</code>:</strong> Ignored by Google Search and only hands competitors your target keyword list.</li>
+            <li><strong><code>revisit-after</code> and <code>rating</code>:</strong> Legacy directives ignored by modern crawlers.</li>
+            <li><strong>Duplicate OG tags:</strong> Emitting two <code>og:title</code> or <code>og:image</code> tags from competing SEO plugins causes unpredictable preview cards.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>60-Second Post-Deploy Verification Workflow</h2>
+          <ol class="legal-list">
+            <li><strong>Run the live URL scan:</strong> Paste your newly published URL into <a href="/#live-checker" style="color:var(--accent);text-decoration:underline;">MetaCheck&rsquo;s live URL scanner</a> to confirm HTTP 200, indexable robots, exact canonical match, valid JSON-LD, and social previews.</li>
+            <li><strong>Verify sitemap &amp; internal links:</strong> Confirm the new canonical URL is listed in <code>sitemap.xml</code> and linked from at least one relevant parent page or hub.</li>
+            <li><strong>Polish weak copy fast:</strong> If your title or description feels generic, launch <a href="/live-audit" style="color:var(--accent);text-decoration:underline;">MetaCheck Live AI Coach</a> to talk through sharper CTR angles and copy the updated HTML.</li>
+          </ol>
         </section>
       </div>
 
       <aside class="article-rail">
         <div class="card">
           <h3>Test Your Tags Live</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Paste your HTML <code>&lt;head&gt;</code> or draft title and description into the free browser-local MetaCheck analyzer.</p>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Paste any public URL or raw HTML <code>&lt;head&gt;</code> into the free MetaCheck analyzer to verify all 9 items automatically.</p>
           <a class="btn-primary" style="width:100%;margin-top:0.75rem;" href="/#live-checker">Open Live Checker</a>
+          <a class="btn-outline" style="width:100%;margin-top:0.55rem;" href="/live-audit">Try Live AI Coach</a>
           <hr style="border:none;border-top:1px solid var(--border);margin:1.1rem 0;">
           <p style="font-weight:700;font-size:0.88rem;margin:0 0 0.5rem;">Related Guides</p>
           <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.88rem;">
@@ -162,6 +214,7 @@
           <span>MetaCheck</span>
         </a>
         <div class="footer-links">
+          <a href="/live-audit">Live AI Audit</a>
           <a href="/meta-tag-checklist">Meta Tag Checklist</a>
           <a href="/serp-preview-guide">SERP Preview Guide</a>
           <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -169,9 +222,9 @@
           <a href="/terms">Terms of Service</a>
         </div>
       </div>
-      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+      <p class="footer-disclaimer">&copy; 2026 MetaCheck (Apex Local Labs). All rights reserved. MetaCheck is an independent tool and is not affiliated with Google.</p>
     </div>
   </footer>
-  <script src="/script.min.js?v=20261214a"></script>
+  <script src="/script.min.js?v=20261217a"></script>
 </body>
 </html>

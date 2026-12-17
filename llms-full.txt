@@ -1,23 +1,30 @@
-# MetaCheck — Complete Tool & Technical Reference
+# MetaCheck — Complete Tool, Pricing & Technical Reference
 
-> MetaCheck (`https://metacheckpro.com/`) is an instant SEO meta tag analyzer, SERP snippet simulator, and Open Graph validator designed for SEOs, developers, and marketers. The web analyzer runs 100% locally inside the browser; the companion Chrome extension is coming soon.
+> MetaCheck (`https://metacheckpro.com/`) is a live URL SEO meta tag analyzer, Desktop & Mobile Google SERP simulator, multi-platform Open Graph validator (FB/LinkedIn, X/Twitter, Slack/Discord), companion Chrome/Edge extension, and real-time Live AI Voice & Screen SEO Coach.
 
-## MetaCheck 0–100 Scoring Rubric
-1. **Title Tag (25 pts):** Optimal length `40–60` characters (`~580 px` desktop max). Missing title = 0 pts; `< 40` chars = 14 pts; `61–75` chars = 16 pts; `> 75` chars = 10 pts.
-2. **Meta Description (25 pts):** Optimal length `120–160` characters (`~920 px` desktop / `~680 px` mobile). Missing description = 0 pts; `< 120` chars = 8–15 pts; `> 160` chars = 10–16 pts.
-3. **Self-Referencing Canonical Link (12 pts):** `<link rel="canonical" href="https://...">` prevents duplicate URL parameter indexing.
-4. **Open Graph Social Tags (14 pts):** `og:title` (6 pts), `og:description` (6 pts), and `og:image` (`1200×630` recommended, 2 pts).
+## Pricing & Plans (External Stripe Billing)
+- **Free ($0):** Unlimited single-page live URL and browser-local meta tag audits, Desktop & Mobile SERP previews, FB/X/Slack previews, robots/viewport/lang/JSON-LD checks, H1–H6 outline, copy-ready HTML fixes, and the core Chrome/Edge extension.
+- **Pro ($29/month or $249/year):** Everything in Free + 60 minutes/month of Live AI Voice & Screen SEO Coach (`gemini-live-1` over WebRTC), live AI rewritten HTML tag generator, single-page & bulk CSV/JSON audit exports, and local scan history.
+- **Agency ($79/month or $690/year):** Everything in Pro + 200 minutes/month of Live AI Coach, unlocks full-duplex `gemini-live-duplex-1` overlapping voice/screen mode, commercial client auditing rights, and priority support.
+
+## MetaCheck 0–100 Scoring Rubric (Extension v1.1.0)
+1. **Title Tag (22 pts):** Optimal length `40–60` characters (`~580 px` desktop max).
+2. **Meta Description (22 pts):** Optimal length `120–160` characters (`~920 px` desktop / `~680 px` mobile).
+3. **Self-Referencing Canonical Link (10 pts):** Exact HTTPS URL matching current page (mismatch deducts 5 pts).
+4. **Open Graph Social Tags (14 pts):** `og:title` (5 pts), `og:description` (5 pts), `og:image` (`1200×630` recommended, 4 pts), plus dimension and length warnings.
 5. **Twitter / X Card Tags (4 pts):** `twitter:card` (`summary_large_image`) and `twitter:title`.
-6. **Heading Structure (10 pts):** Exactly one `<h1>` and sequential `H1 -> H2 -> H3` hierarchy without skipped levels.
-7. **Image Alt Attributes (10 pts):** Non-decorative `<img>` tags include descriptive `alt` text (`-2` pts per missing alt, up to `-10`).
+6. **Heading Structure H1–H6 (10 pts):** Single `<h1>`, sequential hierarchy without skipped levels, and duplicate heading detection.
+7. **Image Alt Attributes (8 pts):** Non-decorative `<img>` tags include descriptive `alt` text (`-2` pts per missing alt, up to `-8`).
+8. **Technical SEO (10 pts):** Indexable `robots` (`noindex` deducts 6 pts), responsive `viewport` (-2), `html[lang]` (-1), valid JSON-LD structured data (-1).
 
 ## Canonical Indexable Routes
-- `https://metacheckpro.com/` — Main Page, Live Web Meta Tag Checker, SERP Preview & Benchmark Reference
+- `https://metacheckpro.com/` — Main Page, Live URL Meta Tag Checker, Multi-Platform Previews & Pricing
+- `https://metacheckpro.com/live-audit` — Live AI Voice & Screen SEO Coach (WebRTC)
 - `https://metacheckpro.com/meta-tag-checklist` — Pre-Publish SEO Meta Tag Checklist & Boilerplate
 - `https://metacheckpro.com/serp-preview-guide` — Google Desktop & Mobile SERP Snippet Length Guide
 - `https://metacheckpro.com/open-graph-validator-guide` — Open Graph & Twitter/X Card Tag Reference
-- `https://metacheckpro.com/meta-description-length` — Meta Description Length Guide (Characters vs. Pixels & Examples)
-- `https://metacheckpro.com/title-tag-length` — Title Tag Length Guide (Characters vs. Pixels & Examples)
-- `https://metacheckpro.com/twitter-card-validator-guide` — Twitter (X) Card Meta Tags Setup Guide & Pre-Share Checklist
-- `https://metacheckpro.com/privacy-policy` — Privacy Policy (Draft)
-- `https://metacheckpro.com/terms` — Terms of Service (Draft)
+- `https://metacheckpro.com/meta-description-length` — Meta Description Length Guide
+- `https://metacheckpro.com/title-tag-length` — Title Tag Length Guide
+- `https://metacheckpro.com/twitter-card-validator-guide` — Twitter (X) Card Meta Tags Setup Guide
+- `https://metacheckpro.com/privacy-policy` — Privacy Policy
+- `https://metacheckpro.com/terms` — Terms of Service

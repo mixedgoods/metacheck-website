@@ -13,13 +13,14 @@ execSync("npx --yes esbuild styles.css --minify --outfile=styles.min.css", { cwd
 execSync("npx --yes esbuild script.js --minify --outfile=script.min.js", { cwd: rootDir, stdio: "inherit" });
 
 // 2. Syntax-check JS files
-for (const jsFile of ["script.js", "script.min.js", "sw.js"]) {
+for (const jsFile of ["script.js", "script.min.js", "live-audit.js", "sw.js"]) {
   execFileSync(process.execPath, ["--check", path.join(rootDir, jsFile)], { stdio: "pipe" });
 }
 
 // 3. All-route SEO & HTML verification gate
 const INDEXABLE_HTML = [
   "index.html",
+  "live-audit.html",
   "meta-tag-checklist.html",
   "serp-preview-guide.html",
   "open-graph-validator-guide.html",

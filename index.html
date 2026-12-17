@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker</title>
-  <meta name="description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <title>MetaCheck — Meta Tag Analyzer, SERP &amp; Live AI SEO</title>
+  <meta name="description" content="Scan any URL or page in one click. Get a 0–100 SEO score, live Google &amp; social previews, copy-ready fixes, and a real-time Live AI voice SEO coach.">
   <link rel="canonical" href="https://metacheckpro.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="MetaCheck Guides &amp; Updates" href="https://metacheckpro.com/feed.xml">
@@ -13,8 +13,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MetaCheck">
-  <meta property="og:title" content="MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker">
-  <meta property="og:description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <meta property="og:title" content="MetaCheck — Meta Tag Analyzer, SERP &amp; Live AI SEO">
+  <meta property="og:description" content="Scan any URL in one click for a 0–100 SEO score, Google &amp; social previews, copy-ready HTML fixes, and a real-time Live AI voice SEO coach.">
   <meta property="og:url" content="https://metacheckpro.com/">
   <meta property="og:image" content="https://metacheckpro.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,12 +22,12 @@
   <meta property="og:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MetaCheck — Instant Meta Tag Analyzer, SERP Preview &amp; SEO Checker">
-  <meta name="twitter:description" content="Check any page's meta tags in one click. Get a 0-100 SEO score, see your Google preview, and copy the fix. Chrome extension coming soon for SEOs and developers.">
+  <meta name="twitter:title" content="MetaCheck — Meta Tag Analyzer, SERP &amp; Live AI SEO">
+  <meta name="twitter:description" content="Scan any URL in one click for a 0–100 SEO score, Google &amp; social previews, copy-ready HTML fixes, and a real-time Live AI voice SEO coach.">
   <meta name="twitter:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
 
-  <link rel="stylesheet" href="/styles.min.css?v=20261214a">
+  <link rel="stylesheet" href="/styles.min.css?v=20261217a">
 
   <script type="application/ld+json">
   {
@@ -53,26 +53,44 @@
         "@id": "https://metacheckpro.com/#extension",
         "name": "MetaCheck",
         "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Chrome",
+        "operatingSystem": "Chrome, Edge, Web",
         "url": "https://metacheckpro.com/",
         "isAccessibleForFree": true,
-        "description": "Forthcoming Chrome extension meta tag analyzer, meta description checker, SERP preview tool, Open Graph validator, and SEO meta checker.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "description": "Meta tag analyzer, SERP preview tool, multi-platform Open Graph validator, technical SEO checker, and real-time Live AI voice and screen SEO coach.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Unlimited single-page URL and extension meta tag checks, Google & social previews, technical signals, and one-click HTML fixes."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "29",
+            "priceCurrency": "USD",
+            "description": "60 minutes/month of Live AI Voice & Screen SEO Coach (Gemini Live 1), CSV/JSON audit exports, and local scan history. $29/month or $249/year."
+          },
+          {
+            "@type": "Offer",
+            "name": "Agency",
+            "price": "79",
+            "priceCurrency": "USD",
+            "description": "200 minutes/month of Live AI Coach including Gemini Live Duplex 1 full-duplex mode, team license keys, and client-ready exports. $79/month or $690/year."
+          }
+        ]
       },
       {
         "@type": "WebApplication",
         "@id": "https://metacheckpro.com/#webapp",
-        "name": "MetaCheck Free Web Meta Tag Analyzer & SERP Preview Tool",
+        "name": "MetaCheck Live URL Meta Tag Analyzer & SERP Preview Tool",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript",
         "url": "https://metacheckpro.com/#live-checker",
         "isAccessibleForFree": true,
-        "description": "Browser-local meta tag analyzer, title and meta description length checker, Desktop and Mobile Google SERP simulator, and Open Graph validator.",
+        "description": "Paste any public URL or edit tags locally to get a 0-100 SEO score, Desktop and Mobile Google SERP simulator, FB/X/Slack previews, and JSON-LD/robots diagnostics.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -93,10 +111,18 @@
           },
           {
             "@type": "Question",
-            "name": "Does MetaCheck require an account or upload my HTML?",
+            "name": "How much does MetaCheck cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free MetaCheck Web Analyzer runs 100% locally in your browser with zero account required and zero server uploads."
+              "text": "Single-page meta tag auditing, URL scanning, SERP and social previews, and the browser extension core analyzer are 100% free. Optional Pro ($29/month or $249/year) adds 60 minutes/month of Live AI Voice and Screen SEO Coaching plus CSV/JSON exports and scan history. Agency ($79/month or $690/year) adds 200 minutes/month including full-duplex Gemini Live Duplex 1 mode and team access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Live AI Voice & Screen SEO Coach work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On metacheckpro.com/live-audit, you load a page's SEO audit, click Start Live Audit, and talk through fixes in real time while optionally sharing your browser tab over WebRTC. The AI inspects your rendered page and metadata and generates copy-ready rewritten title and meta description tags."
             }
           },
           {
@@ -104,7 +130,7 @@
             "name": "Which Open Graph tags does an Open Graph validator check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An Open Graph validator checks og:title, og:description, og:image (1200x630 recommended), og:url, og:type, and twitter:card (summary_large_image) so social link previews render accurately on LinkedIn, Facebook, X, WhatsApp, and Slack."
+              "text": "An Open Graph validator checks og:title, og:description, og:image (1200x630 recommended), og:url, og:type, and twitter:card (summary_large_image) so social link previews render accurately on LinkedIn, Facebook, X, WhatsApp, Discord, and Slack."
             }
           }
         ]
@@ -123,9 +149,8 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="#live-checker">Live Checker</a>
-        <a href="#compare">Why MetaCheck</a>
-        <a href="#features">Features</a>
+        <a href="#live-checker">URL Checker</a>
+        <a href="/live-audit">Live AI Audit</a>
         <a href="#guides">Guides</a>
         <a href="#pricing">Pricing</a>
       </nav>
@@ -150,12 +175,13 @@
         </button>
 
         <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
-        <button type="button" class="btn-primary btn-header btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
+        <a class="btn-primary btn-header" href="/live-audit">Live AI Audit</a>
       </div>
     </div>
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <div class="mobile-drawer-links">
-        <a href="#live-checker">Try Live Web Checker</a>
+        <a href="#live-checker">Scan Any URL Free</a>
+        <a href="/live-audit">Live AI Voice Audit</a>
         <a href="/meta-tag-checklist">Meta Tag Checklist</a>
         <a href="/serp-preview-guide">SERP Preview Guide</a>
         <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -171,16 +197,16 @@
         <div>
           <div class="hero-badge">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>Coming Soon to Chrome Web Store</span>
+            <span>Free URL Scanner + Live AI Voice SEO Coach</span>
           </div>
           <h1>Your Meta Tags Are Costing You Clicks. Fix Them in One Click.</h1>
-          <p class="hero-subheadline">Instant 0-100 score on any page. See exactly how you look in Google. Copy the fix. No account needed.</p>
+          <p class="hero-subheadline">Paste any URL for an instant 0&ndash;100 SEO score, see how you look on Google, X, LinkedIn &amp; Slack, copy the exact HTML fix, or talk through changes live with our AI voice &amp; screen coach.</p>
           <div class="hero-cta-group">
             <div class="hero-cta-row">
-              <a class="btn-primary" href="#live-checker">Try Free Web Meta Checker &darr;</a>
-              <button type="button" class="btn-outline btn-coming-soon" disabled aria-disabled="true">Extension &mdash; Coming Soon</button>
+              <a class="btn-primary" href="#live-checker">Scan Any URL Free &darr;</a>
+              <a class="btn-outline" href="/live-audit">Try Live AI Voice Audit &rarr;</a>
             </div>
-            <p class="hero-note">No account. No credit card. Works on any page.</p>
+            <p class="hero-note">No account required for free scans. Companion Chrome &amp; Edge extension launching next.</p>
           </div>
         </div>
 
@@ -262,202 +288,21 @@
       </div>
     </section>
 
-    <!-- 2. Pain Comparison -->
-    <section id="compare" class="section">
+    <!-- 2. Live Paste-Any-URL Meta Tag Analyzer & SERP/Social Preview (Moved Up Above the Fold) -->
+    <section id="live-checker" class="section" style="padding-top:2.5rem;">
       <div class="container">
         <div class="section-header">
-          <h2>Stop Auditing Meta Tags the Slow Way</h2>
-          <p>MetaCheck is a forthcoming Chrome extension built to replace repetitive tab-switching with a fast, clear meta tag analyzer.</p>
+          <h2>Free Live URL Meta Tag Checker &amp; SERP Preview</h2>
+          <p>Paste any public website URL to inspect live tags, JSON-LD schema, and <code>robots</code> directives&mdash;or test draft copy locally in your browser.</p>
         </div>
 
-        <div class="comparison-grid">
-          <div class="card compare-card">
-            <h3>
-              <span class="compare-dot compare-dot-red" aria-hidden="true"></span>
-              <span>The Manual Way</span>
-            </h3>
-            <ul class="compare-list">
-              <li>
-                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
-                <span>Open DevTools and dig through the HTML head on every page</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
-                <span>Find the meta tag manually and guess character count limits</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
-                <span>Forget structured data and heading hierarchy checks</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">✕</span>
-                <span>Check social previews one by one across separate validators</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card compare-card">
-            <h3>
-              <span class="compare-dot compare-dot-green" aria-hidden="true"></span>
-              <span>The Instant Way</span>
-            </h3>
-            <ul class="compare-list">
-              <li>
-                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
-                <span>Click the extension icon on any page you are reviewing</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
-                <span>Get an instant 0-100 health score (coming soon)</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
-                <span>See every title, description, heading, and social tag issue in one view</span>
-              </li>
-              <li>
-                <span class="compare-symbol compare-symbol-good" aria-hidden="true">✓</span>
-                <span>Copy the corrected HTML fix and move on</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Features Grid -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Built as an All-in-One SEO Meta Checker</h2>
-          <p>Designed to combine a meta description checker, SERP preview tool, and Open Graph validator in one lightweight Chrome extension — coming soon.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="card feature-card">
-            <h3>0-100 Score</h3>
-            <p>Color-coded so you know instantly if a page is healthy.</p>
-            <div class="score-legend" aria-label="Score color ranges">
-              <span class="score-chip score-chip-red">0–49 Red</span>
-              <span class="score-chip score-chip-orange">50–79 Orange</span>
-              <span class="score-chip score-chip-green">80–100 Green</span>
-            </div>
-          </article>
-
-          <article class="card feature-card">
-            <h3>SERP Preview</h3>
-            <p>Preview your title and description in desktop and mobile search layouts using our SERP preview tool.</p>
-          </article>
-
-          <article class="card feature-card">
-            <h3>Social Preview</h3>
-            <p>Check Open Graph and Twitter cards before you share with a built-in Open Graph validator.</p>
-          </article>
-
-          <article class="card feature-card">
-            <h3>One-Click Fixes</h3>
-            <p>Copy a corrected meta tag snippet straight to your clipboard without rewriting markup by hand.</p>
-          </article>
-
-          <article class="card feature-card">
-            <h3>Heading Audit</h3>
-            <p>Spot broken H1/H2 structure and missing alt text alongside your meta tag analyzer results.</p>
-          </article>
-
-          <article class="card feature-card">
-            <h3>
-              <span>Bulk Mode</span>
-              <span class="inline-badge">Pro · Coming Soon</span>
-            </h3>
-            <p>Scan a whole sitemap at once. Pro feature, coming soon.</p>
-          </article>
-        </div>
-
-        <p class="seo-disclaimer">Note: SERP previews provide an estimated desktop and mobile search layout. Search engines like Google dynamically decide how page titles and descriptions are displayed in live results.</p>
-      </div>
-    </section>
-
-    <!-- 4. Trust Row -->
-    <section class="trust-section" aria-label="Who MetaCheck is built for">
-      <div class="container trust-inner">
-        <p class="trust-heading">Built for SEOs, marketers, and developers who check pages all day.</p>
-        <div class="trust-badges">
-          <span class="trust-badge">Free plan</span>
-          <span class="trust-badge">No account required</span>
-          <span class="trust-badge">Works on any page</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Pricing -->
-    <section id="pricing" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Simple Pricing — Launching Soon</h2>
-          <p>Start with the free Chrome extension when it launches, with optional Pro tools planned for high-volume audits.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="card pricing-card">
-            <div>
-              <div class="pricing-top">
-                <h3>Free</h3>
-                <div class="pricing-badges">
-                  <span class="badge-coming-soon">Coming Soon</span>
-                </div>
-              </div>
-              <p class="pricing-price">$0</p>
-              <p class="pricing-sub">Core analyzer for everyday single-page checks</p>
-              <ul class="pricing-list">
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Core meta tag analyzer</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Unlimited single-page checks</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Desktop &amp; mobile SERP preview</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Open Graph &amp; heading audit</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
-          </article>
-
-          <article class="card pricing-card pricing-card-pro">
-            <div>
-              <div class="pricing-top">
-                <h3>Pro</h3>
-                <div class="pricing-badges">
-                  <span class="badge-best-value">Best Value</span>
-                  <span class="badge-coming-soon">Coming Soon</span>
-                </div>
-              </div>
-              <p class="pricing-price">$12/month</p>
-              <p class="pricing-sub">or $99/year — planned Pro tier, not yet live</p>
-              <ul class="pricing-list">
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Bulk sitemap analysis</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>CSV and PDF export</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Score history tracking</span></li>
-                <li><span class="pricing-check" aria-hidden="true">✓</span><span>Priority support</span></li>
-              </ul>
-            </div>
-            <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Notify Me — Coming Soon</button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Final CTA -->
-    <section class="section final-cta">
-      <div class="container">
-        <div class="final-cta-box">
-          <h2>Ready for Faster Meta Tag Audits?</h2>
-          <button type="button" class="btn-primary btn-coming-soon" disabled aria-disabled="true">Install — Coming Soon</button>
-          <p class="final-cta-note">Install it once. Check every page you touch.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Live Browser-Local Web Meta Tag Analyzer & SERP Preview -->
-    <section id="live-checker" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Free Meta Tag Checker &amp; Live SERP Preview Tool</h2>
-          <p>Test your page title, meta description, canonical URL, Open Graph preview, and copy ready-to-paste HTML locally in your browser while the Chrome extension prepares for launch.</p>
+        <div class="url-scan-bar">
+          <form id="mc-url-scan-form" class="url-scan-form">
+            <label for="mc-scan-url" class="skip-link">Website URL to scan</label>
+            <input id="mc-scan-url" class="checker-input" type="text" inputmode="url" placeholder="Paste any public URL (e.g. https://yourdomain.com/pricing)" autocomplete="url">
+            <button id="mc-scan-btn" class="btn-primary" type="submit">Scan Live URL</button>
+          </form>
+          <div id="mc-scan-status" class="url-scan-status" role="status">Paste any public URL above to pull live HTML tags, or edit fields manually below.</div>
         </div>
 
         <div class="checker-shell">
@@ -517,7 +362,7 @@
             </div>
 
             <details class="faq-item" style="margin-top:0.5rem;">
-              <summary><span>Or paste raw HTML &lt;head&gt; snippet to extract tags automatically</span></summary>
+              <summary><span>Or paste raw HTML &lt;head&gt; snippet to extract tags locally</span></summary>
               <div style="margin-top:0.75rem;">
                 <label for="mc-raw-html" class="checker-label-row">HTML &lt;head&gt; or snippet</label>
                 <textarea id="mc-raw-html" class="checker-textarea" placeholder="<title>My Page</title><meta name=&quot;description&quot; content=&quot;...&quot;>"></textarea>
@@ -535,6 +380,8 @@
               </div>
             </div>
 
+            <div id="mc-tech-badges" class="tech-badges-row" hidden></div>
+
             <div class="serp-tabs" role="group" aria-label="SERP viewport mode">
               <button type="button" id="mc-serp-desktop" class="preset-pill" aria-pressed="true">Desktop SERP (~580px)</button>
               <button type="button" id="mc-serp-mobile" class="preset-pill" aria-pressed="false">Mobile SERP (~360px)</button>
@@ -546,7 +393,14 @@
               <p id="mc-serp-desc" class="serp-desc">Audit title tags and meta descriptions locally.</p>
             </div>
 
-            <div class="og-preview-box">
+            <div class="social-platform-row" role="group" aria-label="Social share platform preview">
+              <button type="button" class="preset-pill" data-social-platform="facebook" aria-pressed="true">FB / LinkedIn</button>
+              <button type="button" class="preset-pill" data-social-platform="x" aria-pressed="false">X / Twitter</button>
+              <button type="button" class="preset-pill" data-social-platform="slack" aria-pressed="false">Slack / Discord</button>
+            </div>
+
+            <div id="mc-og-box" class="og-preview-box">
+              <div id="mc-og-img-wrap" class="og-preview-img-wrap">No og:image set (1200&times;630 recommended)</div>
               <div class="og-preview-body">
                 <div id="mc-og-domain" class="og-preview-domain">metacheckpro.com</div>
                 <p id="mc-og-title" class="og-preview-title">Open Graph Preview Title</p>
@@ -559,6 +413,7 @@
             <pre id="mc-fix-code" class="checker-code-pre"></pre>
             <div class="hero-cta-row">
               <button type="button" id="mc-copy-btn" class="btn-primary">Copy Corrected Meta Tags</button>
+              <a id="mc-open-live-audit" class="btn-outline" href="/live-audit">Coach Me Live on This Page &rarr;</a>
               <span id="mc-copy-status" role="status" style="font-size:0.86rem;color:var(--score-green);"></span>
             </div>
           </div>
@@ -566,7 +421,226 @@
       </div>
     </section>
 
-    <!-- 8. Benchmark Table & AEO Direct Answers -->
+    <!-- 3. Pain Comparison -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Stop Auditing Meta Tags the Slow Way</h2>
+          <p>Replace DevTools digging and five separate social debuggers with one instant workspace and real-time voice coaching.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="card compare-card">
+            <h3>
+              <span class="compare-dot compare-dot-red" aria-hidden="true"></span>
+              <span>The Manual Way</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">&times;</span>
+                <span>Open DevTools and dig through raw HTML head tags on every page</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">&times;</span>
+                <span>Miss accidental <code>noindex</code> directives, canonical mismatches, or invalid JSON-LD</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">&times;</span>
+                <span>Jump between separate LinkedIn, X, Facebook, and Slack validators</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-bad" aria-hidden="true">&times;</span>
+                <span>Stare at generic warnings without knowing how to rewrite titles for higher CTR</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card compare-card">
+            <h3>
+              <span class="compare-dot compare-dot-green" aria-hidden="true"></span>
+              <span>The MetaCheck Way</span>
+            </h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">&#10003;</span>
+                <span>Paste any URL above or press <code>Alt+Shift+M</code> in the browser extension</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">&#10003;</span>
+                <span>Get an instant 0&ndash;100 score covering meta, robots, JSON-LD, H1&ndash;H6 &amp; alt text</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">&#10003;</span>
+                <span>Preview Google Desktop/Mobile plus FB/LinkedIn, X, and Slack cards in one view</span>
+              </li>
+              <li>
+                <span class="compare-symbol compare-symbol-good" aria-hidden="true">&#10003;</span>
+                <span>Share your screen with Live AI Coach to hear spoken rewrites and copy ready HTML</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Fast Technical SEO &amp; Live Rewrites</h2>
+          <p>Everything SEOs, agencies, and builders check before hitting publish&mdash;plus the first real-time voice and screen SEO coach.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <h3>0&ndash;100 SEO Score</h3>
+            <p>Color-coded audit across title, description, canonical, Open Graph, Twitter cards, H1&ndash;H6 headings, alt text, robots, and JSON-LD.</p>
+            <div class="score-legend" aria-label="Score color ranges">
+              <span class="score-chip score-chip-red">0&ndash;49 Critical</span>
+              <span class="score-chip score-chip-orange">50&ndash;79 Tune</span>
+              <span class="score-chip score-chip-green">80&ndash;100 Good</span>
+            </div>
+          </article>
+
+          <article class="card feature-card">
+            <h3>
+              <span>Live AI Voice &amp; Screen Coach</span>
+              <span class="inline-badge">New</span>
+            </h3>
+            <p>Share your browser tab on <a href="/live-audit" style="color:var(--accent);font-weight:600;">/live-audit</a> and talk through title, CTA, and layout fixes while the AI outputs copyable HTML tags.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>Desktop &amp; Mobile SERP</h3>
+            <p>Preview desktop (~580 px) and mobile (~360 px) Google snippets before deploying so key numbers and hooks never truncate mid-phrase.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>FB, X &amp; Slack Previews</h3>
+            <p>Platform-accurate fallback rules&mdash;including strict Slack/Discord checks that flag missing <code>og:title</code> tags instead of faking a card.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>On-Page Highlighter &amp; Side Panel</h3>
+            <p>Dock the browser extension in Chrome&rsquo;s Side Panel while editing and highlight missing-alt images, extra H1s, and non-SSL links live on page.</p>
+          </article>
+
+          <article class="card feature-card">
+            <h3>One-Click HTML Fixes &amp; Exports</h3>
+            <p>Copy individual tags, copy all fixes at once, copy a plain-text summary, or export Pro CSV/JSON reports from your scan history.</p>
+          </article>
+        </div>
+
+        <p class="seo-disclaimer">Note: SERP previews provide estimated desktop and mobile layouts. Search engines dynamically decide how titles and descriptions appear in live results.</p>
+      </div>
+    </section>
+
+    <!-- 5. Pricing (3-Tier Good-Better-Best) -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple Pricing That Pays for Itself on One Page</h2>
+          <p>Audit unlimited pages for free. Upgrade only when you want Live AI Voice &amp; Screen SEO Coaching, full-duplex mode, and CSV/JSON exports.</p>
+        </div>
+
+        <div class="billing-toggle-row" role="group" aria-label="Billing interval">
+          <button type="button" id="bill-monthly" class="preset-pill" aria-pressed="true">Monthly</button>
+          <button type="button" id="bill-yearly" class="preset-pill" aria-pressed="false">Annual (Save up to 28%)</button>
+        </div>
+
+        <div class="pricing-grid-3">
+          <article class="card pricing-card">
+            <div>
+              <div class="pricing-top">
+                <h3>Free</h3>
+                <div class="pricing-badges">
+                  <span class="badge-coming-soon">Live Now</span>
+                </div>
+              </div>
+              <p class="pricing-price">$0</p>
+              <p class="pricing-sub">Core analyzer for everyday single-page checks</p>
+              <ul class="pricing-list">
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Unlimited live URL &amp; local meta tag checks</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Desktop &amp; mobile Google SERP preview</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>FB / LinkedIn, X &amp; Slack card validator</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Robots, canonical, JSON-LD &amp; H1&ndash;H6 checks</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>One-click HTML fixes &amp; browser extension core</span></li>
+              </ul>
+            </div>
+            <a class="btn-outline" href="#live-checker" style="width:100%;">Start Free Above</a>
+          </article>
+
+          <article class="card pricing-card pricing-card-pro">
+            <div>
+              <div class="pricing-top">
+                <h3>Pro</h3>
+                <div class="pricing-badges">
+                  <span class="badge-best-value">Most Popular</span>
+                </div>
+              </div>
+              <p id="price-pro" class="pricing-price">$29/month</p>
+              <p id="price-pro-sub" class="pricing-sub">or $249/year (save 28%) &middot; billed via Stripe</p>
+              <ul class="pricing-list">
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Everything in Free</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span><strong>60 min/month</strong> Live AI Voice &amp; Screen Coach (Gemini Live 1)</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Live AI rewritten title &amp; description HTML generator</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Single-page &amp; bulk history CSV / JSON export</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Local Pro scan history &amp; email support</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" data-checkout-tier="pro" style="width:100%;">Get MetaCheck Pro</button>
+          </article>
+
+          <article class="card pricing-card pricing-card-agency">
+            <div>
+              <div class="pricing-top">
+                <h3>Agency</h3>
+                <div class="pricing-badges">
+                  <span class="badge-coming-soon">Duplex AI</span>
+                </div>
+              </div>
+              <p id="price-agency" class="pricing-price">$79/month</p>
+              <p id="price-agency-sub" class="pricing-sub">or $690/year (save 27%) &middot; billed via Stripe</p>
+              <ul class="pricing-list">
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Everything in Pro</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span><strong>200 min/month</strong> Live AI Coach allowance</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Unlocks <strong>Gemini Live Duplex 1</strong> full-duplex voice &amp; screen mode</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Commercial rights for client site audits</span></li>
+                <li><span class="pricing-check" aria-hidden="true">&#10003;</span><span>Priority support &amp; direct roadmap input</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary" data-checkout-tier="agency" style="width:100%;">Get MetaCheck Agency</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Early Access / Extension Launch Capture (Real D1 Form) -->
+    <section id="early-access" class="section final-cta">
+      <div class="container">
+        <div class="final-cta-box">
+          <h2>Get the Chrome Extension Link &amp; Early-Access Founding Rate</h2>
+          <p class="final-cta-note" style="margin-top:0.4rem;">Drop your email to receive the Chrome Web Store install link the moment review clears, plus priority access to Live AI Coach slots.</p>
+          <div class="waitlist-box">
+            <form class="waitlist-form" data-waitlist-form data-waitlist-source="homepage">
+              <label for="waitlist-email" class="skip-link">Email address</label>
+              <input id="waitlist-email" class="checker-input" type="email" required placeholder="you@company.com" autocomplete="email">
+              <label for="waitlist-tier" class="skip-link">Plan interest</label>
+              <select id="waitlist-tier" class="checker-input" style="max-width:190px;">
+                <option value="extension">Free Extension</option>
+                <option value="pro" selected>Pro ($29/mo)</option>
+                <option value="agency">Agency ($79/mo)</option>
+              </select>
+              <button type="submit" class="btn-primary">Notify Me</button>
+            </form>
+            <div id="waitlist-status" class="waitlist-status" role="status"></div>
+          </div>
+          <p class="final-cta-note">Zero spam. Unsubscribe anytime. Read our <a href="/privacy-policy" style="text-decoration:underline;">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Benchmark Table & AEO Direct Answers -->
     <section id="benchmarks" class="section">
       <div class="container">
         <div class="section-header">
@@ -580,7 +654,6 @@
               <tr>
                 <th>HTML Tag / Signal</th>
                 <th>Optimal Length / Spec</th>
-                <th>Score Weight</th>
                 <th>Why Search &amp; AI Engines Check It</th>
               </tr>
             </thead>
@@ -588,32 +661,27 @@
               <tr>
                 <td><strong>&lt;title&gt; Tag</strong></td>
                 <td>40&ndash;60 chars (~580 px desktop)</td>
-                <td>25 pts</td>
                 <td>Primary clickable SERP headline; longer titles risk mid-word ellipsis truncation.</td>
               </tr>
               <tr>
                 <td><strong>Meta Description</strong></td>
                 <td>120&ndash;160 chars (~920 px desktop / ~680 px mobile)</td>
-                <td>25 pts</td>
                 <td>Controls summary snippet text and click-through clarity under your blue link.</td>
               </tr>
               <tr>
                 <td><strong>Self-Referencing Canonical</strong></td>
                 <td>Exact HTTPS URL (1 per page)</td>
-                <td>12 pts</td>
                 <td>Consolidates tracking parameters (<code>?utm=</code>) and prevents duplicate-URL dilution.</td>
               </tr>
               <tr>
                 <td><strong>Open Graph &amp; Twitter Card</strong></td>
                 <td><code>og:title</code>, <code>og:description</code>, <code>og:image</code> (<code>1200&times;630</code>), <code>summary_large_image</code></td>
-                <td>18 pts</td>
-                <td>Prevents blank cards when links are shared on Slack, LinkedIn, Facebook, or X.</td>
+                <td>Prevents blank cards when links are shared on Slack, Discord, LinkedIn, Facebook, or X.</td>
               </tr>
               <tr>
-                <td><strong>Headings &amp; Image Alt Text</strong></td>
-                <td>Single <code>&lt;h1&gt;</code> + sequential <code>H1&rarr;H2&rarr;H3</code> + non-empty <code>alt</code></td>
-                <td>20 pts</td>
-                <td>Establishes clean semantic outline for accessibility screen readers and AI search parsers.</td>
+                <td><strong>Robots, JSON-LD &amp; Headings</strong></td>
+                <td>Indexable <code>robots</code>, valid JSON-LD, single <code>&lt;h1&gt;</code>, sequential <code>H1&rarr;H6</code>, descriptive <code>alt</code></td>
+                <td>Prevents accidental de-indexing and gives search crawlers and LLMs a clean semantic outline.</td>
               </tr>
             </tbody>
           </table>
@@ -622,7 +690,7 @@
         <div class="aeo-grid" style="margin-top:2rem;">
           <article class="card">
             <h3>What Is a Meta Tag Checker?</h3>
-            <p style="margin:0.5rem 0 0;color:var(--text-muted);font-size:0.94rem;">A meta tag checker inspects a page&rsquo;s <code>&lt;head&gt;</code> markup—specifically the title tag, meta description, canonical link, robots directive, Open Graph tags, and heading outline—to catch missing tags or length overruns before Google crawls the URL.</p>
+            <p style="margin:0.5rem 0 0;color:var(--text-muted);font-size:0.94rem;">A meta tag checker inspects a page&rsquo;s <code>&lt;head&gt;</code> markup&mdash;specifically the title tag, meta description, canonical link, robots directive, JSON-LD schema, Open Graph tags, and heading outline&mdash;to catch missing tags or length overruns before Google crawls the URL.</p>
           </article>
           <article class="card">
             <h3>What Is the Ideal Meta Description Length?</h3>
@@ -636,7 +704,7 @@
       </div>
     </section>
 
-    <!-- 9. Companion SEO Guides -->
+    <!-- 8. Companion SEO Guides -->
     <section id="guides" class="section">
       <div class="container">
         <div class="section-header">
@@ -646,7 +714,7 @@
         <div class="features-grid">
           <article class="card feature-card">
             <h3>Pre-Publish Meta Tag Checklist</h3>
-            <p>Copy-paste HTML <code>&lt;head&gt;</code> boilerplate plus a 9-point QA checklist covering titles, descriptions, canonicals, and robots directives.</p>
+            <p>Copy-paste HTML <code>&lt;head&gt;</code> boilerplate plus a complete pre-launch QA checklist covering titles, descriptions, canonicals, JSON-LD, and robots.</p>
             <a href="/meta-tag-checklist" style="color:var(--accent);font-weight:600;margin-top:auto;">Read Meta Tag Checklist &rarr;</a>
           </article>
           <article class="card feature-card">
@@ -659,27 +727,47 @@
             <p>Required <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (<code>1200&times;630</code>), and <code>twitter:card</code> specs plus social cache refresh links.</p>
             <a href="/open-graph-validator-guide" style="color:var(--accent);font-weight:600;margin-top:auto;">Read Open Graph Guide &rarr;</a>
           </article>
+          <article class="card feature-card">
+            <h3>Title Tag Length: Chars vs. Pixels</h3>
+            <p>Why wide uppercase letters truncate sooner than lowercase text and how to fit keyword + brand under 580 pixels.</p>
+            <a href="/title-tag-length" style="color:var(--accent);font-weight:600;margin-top:auto;">Read Title Tag Guide &rarr;</a>
+          </article>
+          <article class="card feature-card">
+            <h3>Meta Description Length Guide</h3>
+            <p>Desktop vs. mobile character limits, good vs. truncated examples, and how to prevent awkward Google rewrites.</p>
+            <a href="/meta-description-length" style="color:var(--accent);font-weight:600;margin-top:auto;">Read Description Guide &rarr;</a>
+          </article>
+          <article class="card feature-card">
+            <h3>Twitter (X) Card Setup Guide</h3>
+            <p>Configure <code>summary_large_image</code>, image ratios, and Open Graph fallbacks so X link cards render cleanly every time.</p>
+            <a href="/twitter-card-validator-guide" style="color:var(--accent);font-weight:600;margin-top:auto;">Read Twitter Card Guide &rarr;</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 9b. More free browser-local builder tools (cross-promo) -->
+    <!-- 9. More free browser-local builder tools (cross-promo) -->
     <section id="more-tools" class="section" aria-labelledby="more-tools-h">
       <div class="container">
         <div class="section-header">
-          <h2 id="more-tools-h">Fixed Your Tags? Two More Free Checks Before You Ship</h2>
-          <p>Same no-signup, browser-local approach from the same builder.</p>
+          <h2 id="more-tools-h">Fixed Your Tags? More Free Checks Before You Ship</h2>
+          <p>Same no-signup, browser-local approach from Apex Local Labs.</p>
         </div>
         <div class="features-grid">
           <article class="card feature-card">
             <h3>Shrink Your OG Image to an Exact KB Limit</h3>
-            <p>Social previews fail when <code>og:image</code> files are too heavy. KBLimit compresses JPG, PNG, WebP, and PDF files to 50KB, 100KB, 200KB or any exact target, locally in your browser.</p>
+            <p>Social previews fail when <code>og:image</code> files are too heavy. KBLimit compresses JPG, PNG, WebP, and PDF files to 50KB, 100KB, or 200KB locally in your browser.</p>
             <a href="https://kblimit.com/?utm_source=metacheckpro&amp;utm_medium=ecosystem&amp;utm_campaign=crosspromo" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;margin-top:auto;">Open KBLimit &rarr;</a>
           </article>
           <article class="card feature-card">
             <h3>Check Your Product Spec Before Handing It Off</h3>
-            <p>PRDProof flags missing acceptance criteria, vague scope words, and edge cases in a PRD before engineers or AI coding tools build from it. Runs in your browser.</p>
+            <p>PRDProof flags missing acceptance criteria, vague scope words, and edge cases in a PRD before engineers or AI coding tools build from it.</p>
             <a href="https://prdproof.com/?utm_source=metacheckpro&amp;utm_medium=ecosystem&amp;utm_campaign=crosspromo" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;margin-top:auto;">Open PRDProof &rarr;</a>
+          </article>
+          <article class="card feature-card">
+            <h3>Offline Windows Utilities &amp; Calculators</h3>
+            <p>GetApexLocal ships pay-once desktop tools for agencies, video editors, and resellers&mdash;zero monthly subscriptions and offline processing.</p>
+            <a href="https://getapexlocal.com/?utm_source=metacheckpro&amp;utm_medium=ecosystem&amp;utm_campaign=crosspromo" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;margin-top:auto;">Open GetApexLocal &rarr;</a>
           </article>
         </div>
       </div>
@@ -697,12 +785,16 @@
             <p>Keep HTML <code>&lt;title&gt;</code> tags between 40 and 60 characters (~580 pixels) and meta descriptions between 120 and 160 characters (~920 pixels desktop / ~680 pixels mobile) so Google displays your core message cleanly.</p>
           </details>
           <details class="faq-item">
-            <summary><h3>Does MetaCheck require an account or upload my HTML?</h3></summary>
-            <p>No. Both the live web meta tag checker above and the forthcoming Chrome extension execute 100% locally in your browser with zero login walls or external server storage.</p>
+            <summary><h3>How much does MetaCheck cost?</h3></summary>
+            <p>Single-page URL scans, SERP/social previews, and the core Chrome extension are <strong>$0 forever</strong>. <strong>Pro ($29/mo or $249/yr)</strong> includes 60 min/month of Live AI Voice &amp; Screen SEO Coaching plus CSV/JSON exports and scan history. <strong>Agency ($79/mo or $690/yr)</strong> includes 200 min/month and unlocks full-duplex Gemini Live Duplex 1 mode.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>How does the Live AI Voice &amp; Screen SEO Coach work?</h3></summary>
+            <p>Open <a href="/live-audit" style="color:var(--accent);text-decoration:underline;">metacheckpro.com/live-audit</a>, load any page&rsquo;s SEO audit, and click Start Live Audit. You talk naturally over WebRTC while optionally sharing your browser tab at 1 FPS. The coach prioritizes fixes out loud and sends copy-ready title and meta description HTML directly to your screen.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Which Open Graph tags does an Open Graph validator check?</h3></summary>
-            <p>MetaCheck verifies <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (1200&times;630 recommended), <code>og:url</code>, and <code>twitter:card</code> (<code>summary_large_image</code>) so links share cleanly across LinkedIn, Facebook, X, WhatsApp, and Slack.</p>
+            <p>MetaCheck verifies <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (1200&times;630 recommended), <code>og:url</code>, and <code>twitter:card</code> (<code>summary_large_image</code>) so links share cleanly across LinkedIn, Facebook, X, WhatsApp, Discord, and Slack.</p>
           </details>
         </div>
       </div>
@@ -718,6 +810,7 @@
           <span>MetaCheck</span>
         </a>
         <div class="footer-links">
+          <a href="/live-audit">Live AI Audit</a>
           <a href="/meta-tag-checklist">Meta Tag Checklist</a>
           <a href="/serp-preview-guide">SERP Preview Guide</a>
           <a href="/open-graph-validator-guide">Open Graph Guide</a>
@@ -726,10 +819,10 @@
           <a href="mailto:hello@metacheckpro.com">hello@metacheckpro.com</a>
         </div>
       </div>
-      <p class="footer-disclaimer">MetaCheck is an independent tool and is not affiliated with Google.</p>
+      <p class="footer-disclaimer">&copy; 2026 MetaCheck (Apex Local Labs). All rights reserved. MetaCheck is an independent tool and is not affiliated with Google.</p>
     </div>
   </footer>
 
-  <script src="/script.min.js?v=20261214a"></script>
+  <script src="/script.min.js?v=20261217a"></script>
 </body>
 </html>

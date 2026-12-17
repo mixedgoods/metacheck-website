@@ -1607,3 +1607,304 @@ summary:focus-visible {
   align-items: center;
   min-height: 44px;
 }
+
+/* 2026-12-17 Upgrades: URL Scanner, Multi-Platform Previews, 3-Tier Pricing, Waitlist, Live Audit Console */
+.legal-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legal-list li strong {
+  color: var(--text);
+}
+
+.url-scan-bar {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.35rem;
+}
+
+.url-scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .url-scan-form {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.url-scan-form .checker-input {
+  flex: 1;
+}
+
+.url-scan-status {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 1.25rem;
+}
+
+.url-scan-status.is-good { color: var(--score-green); }
+.url-scan-status.is-err { color: var(--score-red); }
+
+.tech-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.tech-badge-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.tech-badge-pill.is-good {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: var(--score-green);
+}
+
+.tech-badge-pill.is-warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: var(--score-orange);
+}
+
+.tech-badge-pill.is-bad {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: var(--score-red);
+}
+
+.og-preview-img-wrap {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  max-height: 210px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  overflow: hidden;
+}
+
+.og-preview-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.og-preview-box.is-slack {
+  border-left: 4px solid var(--border-strong);
+}
+
+.social-platform-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.social-platform-row .preset-pill {
+  min-height: 36px;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.78rem;
+}
+
+/* 3-Tier Pricing + Billing Toggle */
+.billing-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.pricing-grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+@media (min-width: 900px) {
+  .pricing-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.pricing-card-agency {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+/* Waitlist / Early Access Form */
+.waitlist-box {
+  max-width: 620px;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .waitlist-form {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.waitlist-form .checker-input {
+  flex: 1;
+}
+
+.waitlist-status {
+  margin-top: 0.55rem;
+  font-size: 0.88rem;
+  min-height: 1.25rem;
+}
+
+.waitlist-status.is-good { color: var(--score-green); }
+.waitlist-status.is-err { color: var(--score-red); }
+
+/* Live AI Coach Console (/live-audit) */
+.live-console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .live-console-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.live-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.live-timer-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+}
+
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0.85rem 0 1rem;
+  cursor: pointer;
+}
+
+.consent-box input {
+  margin-top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.caption-stage {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.caption-row {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.caption-source {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  margin-right: 0.45rem;
+  background-color: var(--bg-subtle);
+  color: var(--text);
+}
+
+.caption-source.is-coach {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: var(--score-green);
+}
+
+.caption-interim {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.suggested-tags-box {
+  background-color: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  margin-top: 1rem;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.72rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html.light-mode .btn-danger {
+  color: #b91c1c;
+}
