@@ -1908,3 +1908,413 @@ summary:focus-visible {
 html.light-mode .btn-danger {
   color: #b91c1c;
 }
+
+/* ==========================================================================
+   Visual Polish, Aurora Hero, Pixel SERP Meters, SVG Score Ring & OG Studio
+   ========================================================================== */
+
+body {
+  background-image:
+    radial-gradient(900px 520px at 14% -4%, rgba(37, 99, 235, 0.22), transparent 62%),
+    radial-gradient(760px 460px at 86% 2%, rgba(16, 185, 129, 0.14), transparent 60%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  background-position: top center, top center, -1px -1px, -1px -1px;
+}
+
+html.light-mode body {
+  background-image:
+    radial-gradient(900px 500px at 16% -6%, rgba(37, 99, 235, 0.11), transparent 62%),
+    radial-gradient(720px 420px at 86% 0%, rgba(16, 185, 129, 0.09), transparent 60%),
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+.site-header {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-gradient-text {
+  background: linear-gradient(120deg, #60a5fa 0%, #38bdf8 48%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light-mode .hero-gradient-text {
+  background: linear-gradient(120deg, #1d4ed8 0%, #0284c7 52%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-badge {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero-badge-dot {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+}
+
+.btn-primary.btn-glow {
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  cursor: pointer;
+}
+
+.btn-primary.btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  filter: brightness(1.06);
+  text-decoration: none;
+}
+
+.card,
+.checker-panel,
+.url-scan-bar,
+.demo-shell {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+html.light-mode .card,
+html.light-mode .checker-panel,
+html.light-mode .url-scan-bar,
+html.light-mode .demo-shell {
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+}
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* Live Sample URL Chips */
+.live-samples-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.live-samples-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sample-chip {
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.sample-chip:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Real Google Arial Pixel-Width Meter */
+.px-meter {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: 0.38rem;
+}
+
+.px-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+
+.px-meter-fill.is-warn {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.px-meter-fill.is-bad {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* Animated SVG Circular Score Ring */
+.score-ring-wrap {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 74px;
+  height: 74px;
+  transform: rotate(-90deg);
+}
+
+.score-ring-track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 6;
+  opacity: 0.55;
+}
+
+.score-ring-arc {
+  fill: none;
+  stroke: var(--score-green);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.score-ring-arc.band-green {
+  stroke: #22c55e;
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.55));
+}
+
+.score-ring-arc.band-orange {
+  stroke: #f59e0b;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+}
+
+.score-ring-arc.band-red {
+  stroke: #ef4444;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.55));
+}
+
+.score-ring-num.checker-score-badge {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 50%;
+  background: transparent !important;
+  color: var(--text) !important;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: none !important;
+}
+
+.score-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.mini-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mini-action-btn:hover {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.mini-action-btn.is-accent {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(14, 165, 233, 0.22));
+  color: #7dd3fc;
+}
+
+html.light-mode .mini-action-btn.is-accent {
+  color: #0369a1;
+}
+
+/* Authentic 5-Platform Social Cards (X, Slack, Discord, WhatsApp) */
+.og-preview-box.is-x {
+  border-radius: 16px;
+}
+
+.og-preview-box.is-discord {
+  border-left: 4px solid #5865f2;
+  background-color: #2b2d31;
+  color: #f2f3f5;
+  border-radius: 6px;
+}
+
+.og-preview-box.is-discord .og-preview-title {
+  color: #00a8fc;
+}
+
+.og-preview-box.is-discord .og-preview-desc,
+.og-preview-box.is-discord .og-preview-domain {
+  color: #b5bac1;
+}
+
+.og-preview-box.is-whatsapp {
+  border-radius: 12px 12px 12px 2px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background-color: #075e54;
+  color: #ecfdf5;
+}
+
+html.light-mode .og-preview-box.is-whatsapp {
+  background-color: #dcf8c6;
+  color: #0f172a;
+}
+
+.og-preview-box.is-whatsapp .og-preview-body {
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+html.light-mode .og-preview-box.is-whatsapp .og-preview-body {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.og-preview-box.is-whatsapp .og-preview-domain,
+.og-preview-box.is-whatsapp .og-preview-desc {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.og-fix-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.06);
+  font-size: 0.84rem;
+}
+
+/* Free 1200x630 Open Graph Image Studio */
+.og-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .og-studio-grid {
+    grid-template-columns: 0.95fr 1.15fr;
+  }
+}
+
+.og-tpl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 520px) {
+  .og-tpl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.og-tpl-btn {
+  text-align: center;
+  justify-content: center;
+}
+
+.og-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+}
+
+.og-color-input {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+.og-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.og-swatch:hover {
+  transform: scale(1.14);
+}
+
+.og-canvas-frame {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: #050811;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+#og-studio-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.og-studio-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0.8rem 0 1rem;
+}
+
+/* Floating Toast */
+.mc-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 300;
+  padding: 0.72rem 1.05rem;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+html.light-mode .mc-toast {
+  background-color: #0f172a;
+  color: #ffffff;
+}

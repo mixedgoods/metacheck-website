@@ -218,10 +218,17 @@
     var elCopyStatus = document.getElementById("mc-copy-status");
     var elLiveAuditLink = document.getElementById("mc-open-live-audit");
     var elScoreBadge = document.getElementById("mc-score-badge");
+    var elScoreRingArc = document.getElementById("mc-score-ring-arc");
     var elScoreStatus = document.getElementById("mc-score-status");
     var elScoreSub = document.getElementById("mc-score-sub");
     var elTitleCount = document.getElementById("mc-title-count");
     var elDescCount = document.getElementById("mc-desc-count");
+    var elTitleBar = document.getElementById("mc-title-bar");
+    var elDescBar = document.getElementById("mc-desc-bar");
+    var elShareBtn = document.getElementById("mc-share-btn");
+    var elScorecardBtn = document.getElementById("mc-scorecard-btn");
+    var elOpenStudioBtn = document.getElementById("mc-open-og-studio");
+    var elToast = document.getElementById("mc-toast");
     var elSerpBox = document.getElementById("mc-serp-box");
     var elSerpCite = document.getElementById("mc-serp-cite");
     var elSerpTitle = document.getElementById("mc-serp-title");
@@ -238,6 +245,63 @@
 
     var serpMode = "desktop";
     var socialPlatform = "facebook";
+    var studioPreviewDataUrl = "";
+    var lastScore = 100;
+    var lastIssues = [];
+    var toastTimer = null;
+
+    function showToast(msg) {
+      if (!elToast) return;
+      elToast.textContent = msg;
+      elToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { elToast.hidden = true; }, 2600);
+    }
+
+    // Arial glyph advance widths (1/1000 em, ASCII 32-126) adapted from ksanyok/serp-preview (MIT)
+    var ARIAL_ASCII = [
+      278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+      556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
+      667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+      278,278,278,469,556,333,
+      556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,
+      334,260,334,584
+    ];
+
+    function arialUnits(ch) {
+      var code = ch.charCodeAt(0);
+      if (code >= 32 && code <= 126) return ARIAL_ASCII[code - 32];
+      if (ch === "\u2014" || ch === "\u2026") return 1000;
+      if (ch === "\u2013") return 556;
+      if (ch === "\u2018" || ch === "\u2019") return 222;
+      if (ch === "\u201c" || ch === "\u201d") return 333;
+      return ch !== ch.toLowerCase() ? 690 : 540;
+    }
+
+    function measureArialPx(text, fontPx) {
+      var s = String(text || "").replace(/\s+/g, " ").trim();
+      var units = 0;
+      for (var i = 0; i < s.length; i++) units += arialUnits(s[i]);
+      return Math.round((units * fontPx) / 1000);
+    }
+
+    function truncateArialPx(text, maxPx, fontPx) {
+      var s = String(text || "").replace(/\s+/g, " ").trim();
+      var fullW = measureArialPx(s, fontPx);
+      if (fullW <= maxPx) return { text: s, truncated: false, width: fullW };
+      var ellW = measureArialPx(" \u2026", fontPx);
+      var out = "";
+      var acc = 0;
+      for (var i = 0; i < s.length; i++) {
+        var step = (arialUnits(s[i]) * fontPx) / 1000;
+        if (acc + step + ellW > maxPx) break;
+        out += s[i];
+        acc += step;
+      }
+      var lastSpace = out.lastIndexOf(" ");
+      var cut = lastSpace > out.length * 0.6 ? out.slice(0, lastSpace) : out;
+      return { text: cut.replace(/[\s,;:.\-\u2013\u2014|]+$/, "") + " \u2026", truncated: true, width: fullW };
+    }
     var lastFetchedMeta = null;
 
     var PRESETS = {
@@ -409,51 +473,88 @@
       }
 
       score = Math.max(0, Math.min(100, Math.round(score)));
+      lastScore = score;
+      lastIssues = issues.slice();
 
+      var bandClass = score >= 80 ? "band-green" : score >= 50 ? "band-orange" : "band-red";
       elScoreBadge.textContent = String(score);
-      elScoreBadge.className = "checker-score-badge tabular " + (score >= 80 ? "band-green" : score >= 50 ? "band-orange" : "band-red");
+      elScoreBadge.className = "checker-score-badge score-ring-num tabular " + bandClass;
+      if (elScoreRingArc) {
+        var circ = 201.06;
+        elScoreRingArc.setAttribute("stroke-dashoffset", (circ * (1 - score / 100)).toFixed(2));
+        elScoreRingArc.setAttribute("class", "score-ring-arc " + bandClass);
+      }
       elScoreStatus.textContent = score >= 80 ? "Healthy Page" : score >= 50 ? "Needs Tuning" : "Critical Gaps";
       elScoreSub.textContent = issues.length ? issues.length + " recommendation(s) found" : "All core title, description, canonical & OG checks pass";
 
-      elTitleCount.textContent = title.length + " / 60 chars";
-      elTitleCount.className = "checker-counter tabular " + (title.length >= 40 && title.length <= 60 ? "is-good" : title.length === 0 ? "is-bad" : "is-warn");
+      var maxTitlePx = serpMode === "mobile" ? 560 : 580;
+      var maxDescPx = serpMode === "mobile" ? 680 : 920;
+      var titleSerp = truncateArialPx(title || "Add a Page Title (40–60 characters)", maxTitlePx, 20);
+      var descSerp = truncateArialPx(desc || "Add a meta description (120–160 characters) summarizing what users get on this page.", maxDescPx, 14);
+      var titlePx = title ? measureArialPx(title, 20) : 0;
+      var descPx = desc ? measureArialPx(desc, 14) : 0;
 
-      elDescCount.textContent = desc.length + " / 160 chars";
-      elDescCount.className = "checker-counter tabular " + (desc.length >= 120 && desc.length <= 160 ? "is-good" : desc.length === 0 ? "is-bad" : "is-warn");
+      var titleState = titlePx >= 280 && titlePx <= maxTitlePx ? "is-good" : titlePx === 0 || titlePx > maxTitlePx + 60 ? "is-bad" : "is-warn";
+      var descState = descPx >= 520 && descPx <= maxDescPx ? "is-good" : descPx === 0 || descPx > maxDescPx + 120 ? "is-bad" : "is-warn";
+
+      elTitleCount.textContent = titlePx + " / " + maxTitlePx + " px · " + title.length + " chars";
+      elTitleCount.className = "checker-counter tabular " + titleState;
+      if (elTitleBar) {
+        elTitleBar.style.width = Math.min(100, Math.round((titlePx / maxTitlePx) * 100)) + "%";
+        elTitleBar.className = "px-meter-fill " + (titleState === "is-good" ? "" : titleState);
+      }
+
+      elDescCount.textContent = descPx + " / " + maxDescPx + " px · " + desc.length + " chars";
+      elDescCount.className = "checker-counter tabular " + descState;
+      if (elDescBar) {
+        elDescBar.style.width = Math.min(100, Math.round((descPx / maxDescPx) * 100)) + "%";
+        elDescBar.className = "px-meter-fill " + (descState === "is-good" ? "" : descState);
+      }
 
       var cleanHost = "example.com";
       try { cleanHost = new URL(url).hostname; } catch (e) {}
 
       elSerpBox.classList.toggle("is-mobile", serpMode === "mobile");
       elSerpCite.textContent = url;
-      elSerpTitle.textContent = trunc(title || "Add a Page Title (40–60 characters)", serpMode === "mobile" ? 55 : 60);
-      elSerpDesc.textContent = trunc(desc || "Add a meta description (120–160 characters) summarizing what users get on this page.", serpMode === "mobile" ? 120 : 158);
+      elSerpTitle.textContent = titleSerp.text;
+      elSerpDesc.textContent = descSerp.text;
 
-      // Social preview per platform (ogee fallback rule: Slack/Discord require explicit OG/Twitter tags)
+      // Social preview across 5 platforms (ogee + ogcops platform rules)
       var previewTitle = title || "Page Title";
       var previewDesc = desc || "Social link preview summary.";
-      var previewImg = ogImg;
+      var previewImg = studioPreviewDataUrl || ogImg;
       if (lastFetchedMeta) {
         if (socialPlatform === "x") {
           previewTitle = lastFetchedMeta.twitterTitle || lastFetchedMeta.ogTitle || title || "Page Title";
           previewDesc = lastFetchedMeta.twitterDescription || lastFetchedMeta.ogDescription || desc || "Social link preview summary.";
-          previewImg = lastFetchedMeta.twitterImage || ogImg;
-        } else if (socialPlatform === "slack") {
-          previewTitle = lastFetchedMeta.ogTitle || lastFetchedMeta.twitterTitle || "(Slack/Discord: missing og:title — no rich card)";
+          previewImg = studioPreviewDataUrl || lastFetchedMeta.twitterImage || ogImg;
+        } else if (socialPlatform === "slack" || socialPlatform === "discord") {
+          previewTitle = lastFetchedMeta.ogTitle || lastFetchedMeta.twitterTitle || "(Missing og:title — " + (socialPlatform === "discord" ? "Discord" : "Slack") + " skips rich card)";
           previewDesc = lastFetchedMeta.ogDescription || lastFetchedMeta.twitterDescription || "(Missing og:description)";
         } else {
           previewTitle = lastFetchedMeta.ogTitle || title || "Page Title";
           previewDesc = lastFetchedMeta.ogDescription || desc || "Social link preview summary.";
         }
       }
-      if (elOgBox) elOgBox.classList.toggle("is-slack", socialPlatform === "slack");
-      elOgDomain.textContent = (socialPlatform === "x" ? "X.COM · " : socialPlatform === "slack" ? "SLACK / DISCORD · " : "") + cleanHost;
-      elOgTitle.textContent = previewTitle;
-      elOgDesc.textContent = previewDesc;
+      if (elOgBox) {
+        elOgBox.classList.toggle("is-slack", socialPlatform === "slack");
+        elOgBox.classList.toggle("is-x", socialPlatform === "x");
+        elOgBox.classList.toggle("is-discord", socialPlatform === "discord");
+        elOgBox.classList.toggle("is-whatsapp", socialPlatform === "whatsapp");
+      }
+      var platformPrefix =
+        socialPlatform === "x" ? "X.COM · " :
+        socialPlatform === "slack" ? "SLACK · " :
+        socialPlatform === "discord" ? "DISCORD · " :
+        socialPlatform === "whatsapp" ? "WHATSAPP · " : "";
+      elOgDomain.textContent = platformPrefix + cleanHost;
+      elOgTitle.textContent = trunc(previewTitle, socialPlatform === "whatsapp" ? 65 : socialPlatform === "x" ? 70 : 110);
+      elOgDesc.textContent = trunc(previewDesc, socialPlatform === "whatsapp" ? 130 : 200);
 
       if (elOgImgWrap) {
         elOgImgWrap.textContent = "";
-        if (isSafeImageUrl(previewImg)) {
+        var imgAllowed = previewImg && (previewImg === studioPreviewDataUrl || isSafeImageUrl(previewImg));
+        if (imgAllowed) {
           var img = document.createElement("img");
           img.src = previewImg;
           img.alt = "Open Graph preview image";
@@ -461,7 +562,7 @@
           img.onerror = function () { elOgImgWrap.textContent = "Preview image could not be loaded"; };
           elOgImgWrap.appendChild(img);
         } else {
-          elOgImgWrap.textContent = "No og:image set (1200×630 recommended)";
+          elOgImgWrap.textContent = "No og:image set — click Design Free OG Image below";
         }
       }
 
@@ -510,63 +611,165 @@
       } catch (err) {}
     }
 
+    function runLiveUrlScan(rawUrl) {
+      if (!rawUrl || !elScanInput) return;
+      elScanInput.value = rawUrl;
+      studioPreviewDataUrl = "";
+      if (elScanBtn) {
+        elScanBtn.disabled = true;
+        elScanBtn.textContent = "Scanning...";
+      }
+      if (elScanStatus) {
+        elScanStatus.textContent = "Fetching live HTML metadata...";
+        elScanStatus.className = "url-scan-status";
+      }
+      trackEvent("url_scan");
+
+      fetch(API_BASE + "/fetch-meta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: rawUrl }),
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; });
+        })
+        .then(function (res) {
+          if (!res.ok || !res.data || !res.data.ok) {
+            if (elScanStatus) {
+              elScanStatus.textContent = (res.data && res.data.error) || "Could not scan that URL.";
+              elScanStatus.className = "url-scan-status is-err";
+            }
+            return;
+          }
+          var d = res.data;
+          lastFetchedMeta = d;
+          elTitle.value = d.title || "";
+          elDesc.value = d.description || "";
+          elUrl.value = d.url || rawUrl;
+          elCanon.value = d.canonical || "";
+          elH1.value = d.h1 || "";
+          elOgImg.value = d.ogImage || "";
+          if (elScanStatus) {
+            elScanStatus.textContent = "Scanned " + d.url + " (HTTP " + d.status + "). Edit any tag below or design a 1200×630 OG card.";
+            elScanStatus.className = "url-scan-status is-good";
+          }
+          evaluate();
+        })
+        .catch(function () {
+          if (elScanStatus) {
+            elScanStatus.textContent = "Network error while scanning URL. Try pasting raw HTML below instead.";
+            elScanStatus.className = "url-scan-status is-err";
+          }
+        })
+        .finally(function () {
+          if (elScanBtn) {
+            elScanBtn.disabled = false;
+            elScanBtn.textContent = "Scan Live URL";
+          }
+        });
+    }
+
     if (elScanForm && elScanInput) {
       elScanForm.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var rawUrl = elScanInput.value.trim();
-        if (!rawUrl) return;
-        if (elScanBtn) {
-          elScanBtn.disabled = true;
-          elScanBtn.textContent = "Scanning...";
-        }
-        if (elScanStatus) {
-          elScanStatus.textContent = "Fetching live HTML metadata...";
-          elScanStatus.className = "url-scan-status";
-        }
-        trackEvent("url_scan");
+        runLiveUrlScan(elScanInput.value.trim());
+      });
+    }
 
-        fetch(API_BASE + "/fetch-meta", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: rawUrl }),
-        })
-          .then(function (r) {
-            return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; });
-          })
-          .then(function (res) {
-            if (!res.ok || !res.data || !res.data.ok) {
-              if (elScanStatus) {
-                elScanStatus.textContent = (res.data && res.data.error) || "Could not scan that URL.";
-                elScanStatus.className = "url-scan-status is-err";
-              }
-              return;
-            }
-            var d = res.data;
-            lastFetchedMeta = d;
-            elTitle.value = d.title || "";
-            elDesc.value = d.description || "";
-            elUrl.value = d.url || rawUrl;
-            elCanon.value = d.canonical || "";
-            elH1.value = d.h1 || "";
-            elOgImg.value = d.ogImage || "";
-            if (elScanStatus) {
-              elScanStatus.textContent = "Scanned " + d.url + " (HTTP " + d.status + "). Edit any tag below or start a Live AI Audit.";
-              elScanStatus.className = "url-scan-status is-good";
-            }
-            evaluate();
-          })
-          .catch(function () {
-            if (elScanStatus) {
-              elScanStatus.textContent = "Network error while scanning URL. Try pasting raw HTML below instead.";
-              elScanStatus.className = "url-scan-status is-err";
-            }
-          })
-          .finally(function () {
-            if (elScanBtn) {
-              elScanBtn.disabled = false;
-              elScanBtn.textContent = "Scan Live URL";
-            }
+    document.querySelectorAll("[data-live-sample]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var sampleUrl = chip.getAttribute("data-live-sample") || "";
+        if (sampleUrl) runLiveUrlScan(sampleUrl);
+      });
+    });
+
+    if (elShareBtn) {
+      elShareBtn.addEventListener("click", function () {
+        var targetUrl = (elUrl && elUrl.value.trim()) || "https://metacheckpro.com/";
+        var shareLink = "https://metacheckpro.com/?url=" + encodeURIComponent(targetUrl);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareLink).then(function () {
+            showToast("Shareable audit link copied!");
+          }, function () {
+            showToast(shareLink);
           });
+        }
+      });
+    }
+
+    if (elScorecardBtn) {
+      elScorecardBtn.addEventListener("click", function () {
+        var c = document.createElement("canvas");
+        c.width = 1200;
+        c.height = 630;
+        var ctx = c.getContext("2d");
+        if (!ctx) return;
+        var bg = ctx.createLinearGradient(0, 0, 1200, 630);
+        bg.addColorStop(0, "#070b14");
+        bg.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1200, 630);
+        var glow = ctx.createRadialGradient(240, 140, 20, 240, 140, 480);
+        glow.addColorStop(0, lastScore >= 80 ? "rgba(34,197,94,0.28)" : lastScore >= 50 ? "rgba(245,158,11,0.28)" : "rgba(239,68,68,0.28)");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1200, 630);
+
+        // Ring gauge
+        var cx = 230, cy = 315, r = 120;
+        ctx.lineWidth = 22;
+        ctx.strokeStyle = "rgba(148,163,184,0.22)";
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = lastScore >= 80 ? "#22c55e" : lastScore >= 50 ? "#f59e0b" : "#ef4444";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (lastScore / 100));
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 84px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(lastScore), cx, cy - 8);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("OUT OF 100", cx, cy + 52);
+
+        // Right column details
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText("METACHECK SEO & SOCIAL AUDIT", 430, 160);
+
+        var host = "metacheckpro.com";
+        try { host = new URL(elUrl.value.trim()).hostname; } catch (e) {}
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText(trunc(host, 26), 430, 232);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        ctx.fillText(trunc((elTitle.value || "").trim() || "Untitled page", 44), 430, 290);
+
+        var summaryLines = lastIssues.length === 0
+          ? ["\u2713 Title, description, canonical & Open Graph tags pass"]
+          : lastIssues.slice(0, 3).map(function (m) { return "\u2022 " + trunc(m, 54); });
+        ctx.fillStyle = lastIssues.length === 0 ? "#4ade80" : "#fbbf24";
+        ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        summaryLines.forEach(function (line, idx) {
+          ctx.fillText(line, 430, 360 + idx * 42);
+        });
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillText("Audited free at https://metacheckpro.com", 430, 545);
+
+        var a = document.createElement("a");
+        a.download = "metacheck-score-" + host.replace(/[^a-z0-9.-]/gi, "_") + ".png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showToast("Downloaded 1200×630 SEO Score Card PNG!");
       });
     }
 
@@ -666,7 +869,12 @@
 
     var loadedDraft = null;
     try { loadedDraft = JSON.parse(window.localStorage.getItem(draftKey) || "null"); } catch (err) { loadedDraft = null; }
-    if (loadedDraft && typeof loadedDraft.title === "string") {
+    var queryUrl = "";
+    try { queryUrl = new URLSearchParams(window.location.search).get("url") || ""; } catch (e) {}
+    if (queryUrl) {
+      applyPreset("healthy");
+      runLiveUrlScan(queryUrl);
+    } else if (loadedDraft && typeof loadedDraft.title === "string") {
       elTitle.value = loadedDraft.title;
       elDesc.value = loadedDraft.desc || "";
       elUrl.value = loadedDraft.url || "";
@@ -676,6 +884,253 @@
       evaluate();
     } else {
       applyPreset("healthy");
+    }
+
+    // Free 1200x630 Open Graph Image Studio (#og-studio)
+    var ogCanvas = document.getElementById("og-studio-canvas");
+    var ogEyebrow = document.getElementById("og-studio-eyebrow");
+    var ogTitleIn = document.getElementById("og-studio-title");
+    var ogSubIn = document.getElementById("og-studio-sub");
+    var ogDomainIn = document.getElementById("og-studio-domain");
+    var ogAccentIn = document.getElementById("og-studio-accent");
+    var ogSyncBtn = document.getElementById("og-sync-btn");
+    var ogDownloadBtn = document.getElementById("og-download-btn");
+    var ogApplyBtn = document.getElementById("og-apply-preview-btn");
+    var ogTemplate = "aurora";
+
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+      var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      var lines = [];
+      var cur = "";
+      for (var i = 0; i < words.length; i++) {
+        var test = cur ? cur + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = words[i];
+          if (lines.length >= maxLines - 1) {
+            var rest = words.slice(i).join(" ");
+            while (rest.length > 3 && ctx.measureText(rest + "\u2026").width > maxWidth) rest = rest.slice(0, -1);
+            lines.push(rest + (ctx.measureText(words.slice(i).join(" ")).width > maxWidth ? "\u2026" : ""));
+            return lines;
+          }
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderOgStudio() {
+      if (!ogCanvas) return;
+      var ctx = ogCanvas.getContext("2d");
+      if (!ctx) return;
+      var W = 1200, H = 630;
+      var eyebrow = (ogEyebrow && ogEyebrow.value.trim()) || "METACHECK";
+      var headline = (ogTitleIn && ogTitleIn.value.trim()) || "Your Headline Goes Here";
+      var subtitle = (ogSubIn && ogSubIn.value.trim()) || "";
+      var domain = (ogDomainIn && ogDomainIn.value.trim()) || "metacheckpro.com";
+      var accent = (ogAccentIn && ogAccentIn.value) || "#38bdf8";
+      var isLight = ogTemplate === "editorial";
+
+      // Background per template
+      if (ogTemplate === "editorial") {
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, 0, 22, H);
+      } else if (ogTemplate === "launch") {
+        var lg = ctx.createLinearGradient(0, 0, W, H);
+        lg.addColorStop(0, "#1e1b4b");
+        lg.addColorStop(0.55, "#0f172a");
+        lg.addColorStop(1, "#082f49");
+        ctx.fillStyle = lg;
+        ctx.fillRect(0, 0, W, H);
+      } else if (ogTemplate === "sunset") {
+        var sg = ctx.createLinearGradient(0, 0, W, H);
+        sg.addColorStop(0, "#3b0764");
+        sg.addColorStop(0.55, "#881337");
+        sg.addColorStop(1, "#7c2d12");
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, W, H);
+      } else if (ogTemplate === "emerald") {
+        var eg = ctx.createLinearGradient(0, 0, W, H);
+        eg.addColorStop(0, "#051914");
+        eg.addColorStop(1, "#090f1a");
+        ctx.fillStyle = eg;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        var ag = ctx.createLinearGradient(0, 0, W, H);
+        ag.addColorStop(0, "#060a14");
+        ag.addColorStop(1, "#0f172a");
+        ctx.fillStyle = ag;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Subtle grid + radial glow on dark templates
+      if (!isLight) {
+        ctx.strokeStyle = "rgba(255,255,255,0.045)";
+        ctx.lineWidth = 1;
+        for (var gx = 0; gx < W; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (var gy = 0; gy < H; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        var orb1 = ctx.createRadialGradient(980, 120, 20, 980, 120, 440);
+        orb1.addColorStop(0, accent + "55");
+        orb1.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = orb1;
+        ctx.fillRect(0, 0, W, H);
+        var orb2 = ctx.createRadialGradient(180, 560, 10, 180, 560, 360);
+        orb2.addColorStop(0, "rgba(34,197,94,0.20)");
+        orb2.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = orb2;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Card frame for Terminal or Launch template
+      var padX = 86;
+      var topY = 92;
+      if (ogTemplate === "terminal") {
+        roundRectPath(ctx, 56, 48, W - 112, H - 96, 24);
+        ctx.fillStyle = "rgba(15,23,42,0.88)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(148,163,184,0.28)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // macOS window dots
+        [["#ef4444", 98], ["#f59e0b", 126], ["#22c55e", 154]].forEach(function (dot) {
+          ctx.fillStyle = dot[0];
+          ctx.beginPath(); ctx.arc(dot[1], 88, 9, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 20px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillText("~/ " + domain, 188, 95);
+        padX = 98;
+        topY = 152;
+      } else if (ogTemplate === "launch") {
+        roundRectPath(ctx, 52, 48, W - 104, H - 96, 28);
+        ctx.fillStyle = "rgba(15,23,42,0.58)";
+        ctx.fill();
+        ctx.strokeStyle = accent + "88";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        padX = 98;
+        topY = 108;
+      }
+
+      // Eyebrow pill
+      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      var pillW = Math.min(540, ctx.measureText(eyebrow.toUpperCase()).width + 44);
+      roundRectPath(ctx, padX, topY, pillW, 46, 23);
+      ctx.fillStyle = isLight ? accent + "22" : accent + "28";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
+      ctx.fillText(eyebrow.toUpperCase(), padX + 22, topY + 31);
+
+      // Headline
+      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+      ctx.font = "800 66px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      var hLines = wrapCanvasLines(ctx, headline, W - padX * 2, 3);
+      var yPos = topY + 122;
+      hLines.forEach(function (ln) {
+        ctx.fillText(ln, padX, yPos);
+        yPos += 78;
+      });
+
+      // Subtitle
+      if (subtitle) {
+        ctx.fillStyle = isLight ? "#475569" : "#cbd5e1";
+        ctx.font = "500 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        var sLines = wrapCanvasLines(ctx, subtitle, W - padX * 2, 2);
+        yPos += 8;
+        sLines.forEach(function (ln) {
+          ctx.fillText(ln, padX, yPos);
+          yPos += 42;
+        });
+      }
+
+      // Footer bar
+      var footY = ogTemplate === "terminal" || ogTemplate === "launch" ? H - 86 : H - 64;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(padX + 10, footY - 8, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = isLight ? "#0f172a" : "#e2e8f0";
+      ctx.font = "700 28px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(domain, padX + 32, footY);
+    }
+
+    function syncStudioFromScanner() {
+      var host = "metacheckpro.com";
+      try { host = new URL(elUrl.value.trim()).hostname; } catch (e) {}
+      if (ogTitleIn) ogTitleIn.value = (elTitle.value || "").trim() || "Fix Your Meta Tags in One Click";
+      if (ogSubIn) ogSubIn.value = (elDesc.value || "").trim() || "";
+      if (ogDomainIn) ogDomainIn.value = host;
+      renderOgStudio();
+    }
+
+    if (ogCanvas) {
+      [ogEyebrow, ogTitleIn, ogSubIn, ogDomainIn, ogAccentIn].forEach(function (el) {
+        if (el) el.addEventListener("input", renderOgStudio);
+      });
+      document.querySelectorAll("[data-og-tpl]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          ogTemplate = btn.getAttribute("data-og-tpl") || "aurora";
+          document.querySelectorAll("[data-og-tpl]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderOgStudio();
+        });
+      });
+      document.querySelectorAll("[data-og-color]").forEach(function (sw) {
+        sw.addEventListener("click", function () {
+          if (ogAccentIn) ogAccentIn.value = sw.getAttribute("data-og-color") || "#38bdf8";
+          renderOgStudio();
+        });
+      });
+      if (ogSyncBtn) {
+        ogSyncBtn.addEventListener("click", function () {
+          syncStudioFromScanner();
+          showToast("Synced title, description & domain from URL Scanner!");
+        });
+      }
+      if (elOpenStudioBtn) {
+        elOpenStudioBtn.addEventListener("click", function () {
+          syncStudioFromScanner();
+          var studioEl = document.getElementById("og-studio");
+          if (studioEl) studioEl.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+      if (ogDownloadBtn) {
+        ogDownloadBtn.addEventListener("click", function () {
+          renderOgStudio();
+          var a = document.createElement("a");
+          var slug = ((ogDomainIn && ogDomainIn.value.trim()) || "og-image").replace(/[^a-z0-9.-]/gi, "_");
+          a.download = "og-image-" + slug + "-1200x630.png";
+          a.href = ogCanvas.toDataURL("image/png");
+          a.click();
+          showToast("Downloaded 1200×630 OG Image PNG!");
+        });
+      }
+      if (ogApplyBtn) {
+        ogApplyBtn.addEventListener("click", function () {
+          renderOgStudio();
+          studioPreviewDataUrl = ogCanvas.toDataURL("image/png");
+          evaluate();
+          if (elOgBox) elOgBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast("Live preview updated across all 5 social cards!");
+        });
+      }
+      renderOgStudio();
     }
   }
 

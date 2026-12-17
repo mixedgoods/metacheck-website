@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
 
-  <link rel="stylesheet" href="/styles.min.css?v=20261217a">
+  <link rel="stylesheet" href="/styles.min.css?v=20261217b">
 
   <script type="application/ld+json">
   {
@@ -152,6 +152,7 @@
 
       <nav class="header-nav" aria-label="Primary">
         <a href="#live-checker">URL Checker</a>
+        <a href="#og-studio">OG Image Studio</a>
         <a href="/live-audit">Live AI Audit</a>
         <a href="#guides">Guides</a>
         <a href="#pricing">Pricing</a>
@@ -183,6 +184,7 @@
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
       <div class="mobile-drawer-links">
         <a href="#live-checker">Scan Any URL Free</a>
+        <a href="#og-studio">Free OG Image Studio</a>
         <a href="/live-audit">Live AI Voice Audit</a>
         <a href="/meta-tag-checklist">Meta Tag Checklist</a>
         <a href="/serp-preview-guide">SERP Preview Guide</a>
@@ -201,14 +203,14 @@
             <span class="hero-badge-dot" aria-hidden="true"></span>
             <span>Free URL Scanner + Live AI Voice SEO Coach</span>
           </div>
-          <h1>Your Meta Tags Are Costing You Clicks. Fix Them in One Click.</h1>
-          <p class="hero-subheadline">Paste any URL for an instant 0&ndash;100 SEO score, see how you look on Google, X, LinkedIn &amp; Slack, copy the exact HTML fix, or talk through changes live with our AI voice &amp; screen coach.</p>
+          <h1>Your Meta Tags Are Costing You Clicks. <span class="hero-gradient-text">Fix Them in One Click.</span></h1>
+          <p class="hero-subheadline">Paste any URL for an instant 0&ndash;100 SEO score with real Google Arial pixel-width meters, preview 5 social platforms at once, design a free 1200&times;630 OG image, and copy ready-to-paste HTML fixes.</p>
           <div class="hero-cta-group">
             <div class="hero-cta-row">
-              <a class="btn-primary" href="#live-checker">Scan Any URL Free &darr;</a>
-              <a class="btn-outline" href="/live-audit">Try Live AI Voice Audit &rarr;</a>
+              <a class="btn-primary btn-glow" href="#live-checker">Scan Any URL Free &darr;</a>
+              <a class="btn-outline" href="#og-studio">Free 1200&times;630 OG Studio &rarr;</a>
             </div>
-            <p class="hero-note">No account required for free scans. Companion extension: <a href="https://microsoftedge.microsoft.com/addons/detail/hghhmjakmlkloelgdfgafadobkelmpop" target="_blank" rel="noopener" style="text-decoration:underline;">Install on Microsoft Edge (Live)</a> &middot; Chrome Web Store pending review.</p>
+            <p class="hero-note">Zero signup, zero watermarks. Companion extension: <a href="https://microsoftedge.microsoft.com/addons/detail/hghhmjakmlkloelgdfgafadobkelmpop" target="_blank" rel="noopener" style="text-decoration:underline;">Microsoft Edge (Live)</a> &middot; Chrome Web Store pending review.</p>
           </div>
         </div>
 
@@ -302,9 +304,16 @@
           <form id="mc-url-scan-form" class="url-scan-form">
             <label for="mc-scan-url" class="skip-link">Website URL to scan</label>
             <input id="mc-scan-url" class="checker-input" type="text" inputmode="url" placeholder="Paste any public URL (e.g. https://yourdomain.com/pricing)" autocomplete="url">
-            <button id="mc-scan-btn" class="btn-primary" type="submit">Scan Live URL</button>
+            <button id="mc-scan-btn" class="btn-primary btn-glow" type="submit">Scan Live URL</button>
           </form>
-          <div id="mc-scan-status" class="url-scan-status" role="status">Paste any public URL above to pull live HTML tags, or edit fields manually below.</div>
+          <div class="live-samples-row" role="group" aria-label="Try live scan examples">
+            <span class="live-samples-label">Try live scan:</span>
+            <button type="button" class="sample-chip" data-live-sample="https://stripe.com">stripe.com</button>
+            <button type="button" class="sample-chip" data-live-sample="https://linear.app">linear.app</button>
+            <button type="button" class="sample-chip" data-live-sample="https://github.com">github.com</button>
+            <button type="button" class="sample-chip" data-live-sample="https://metacheckpro.com">metacheckpro.com</button>
+          </div>
+          <div id="mc-scan-status" class="url-scan-status" role="status">Paste any public URL above (or click a live sample) to inspect HTML tags, pixel widths, and social cards.</div>
         </div>
 
         <div class="checker-shell">
@@ -318,17 +327,19 @@
             <div class="checker-field">
               <div class="checker-label-row">
                 <label for="mc-title">Page Title (&lt;title&gt;)</label>
-                <span id="mc-title-count" class="checker-counter tabular">0 / 60 chars</span>
+                <span id="mc-title-count" class="checker-counter tabular">0 / 580 px &middot; 0 chars</span>
               </div>
               <input id="mc-title" class="checker-input" type="text" placeholder="Enter your 40–60 character page title">
+              <div class="px-meter" aria-hidden="true"><div id="mc-title-bar" class="px-meter-fill"></div></div>
             </div>
 
             <div class="checker-field">
               <div class="checker-label-row">
                 <label for="mc-desc">Meta Description</label>
-                <span id="mc-desc-count" class="checker-counter tabular">0 / 160 chars</span>
+                <span id="mc-desc-count" class="checker-counter tabular">0 / 920 px &middot; 0 chars</span>
               </div>
               <textarea id="mc-desc" class="checker-textarea" placeholder="Summarize the page in 120–160 characters"></textarea>
+              <div class="px-meter" aria-hidden="true"><div id="mc-desc-bar" class="px-meter-fill"></div></div>
             </div>
 
             <div class="checker-two-col">
@@ -375,18 +386,28 @@
 
           <div class="checker-panel" aria-live="polite">
             <div class="checker-score-head">
-              <div id="mc-score-badge" class="checker-score-badge tabular">100</div>
-              <div>
-                <div id="mc-score-status" style="font-weight:700;font-size:1.05rem;">Healthy Page</div>
+              <div class="score-ring-wrap">
+                <svg class="score-ring-svg" viewBox="0 0 76 76" aria-hidden="true">
+                  <circle class="score-ring-track" cx="38" cy="38" r="32"></circle>
+                  <circle id="mc-score-ring-arc" class="score-ring-arc band-green" cx="38" cy="38" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"></circle>
+                </svg>
+                <div id="mc-score-badge" class="checker-score-badge score-ring-num tabular">100</div>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div id="mc-score-status" style="font-weight:700;font-size:1.08rem;">Healthy Page</div>
                 <div id="mc-score-sub" style="font-size:0.86rem;color:var(--text-muted);">All core title, description, canonical &amp; OG checks pass</div>
+                <div class="score-quick-actions">
+                  <button type="button" id="mc-share-btn" class="mini-action-btn">Share Audit Link</button>
+                  <button type="button" id="mc-scorecard-btn" class="mini-action-btn">Download Score Card PNG</button>
+                </div>
               </div>
             </div>
 
             <div id="mc-tech-badges" class="tech-badges-row" hidden></div>
 
             <div class="serp-tabs" role="group" aria-label="SERP viewport mode">
-              <button type="button" id="mc-serp-desktop" class="preset-pill" aria-pressed="true">Desktop SERP (~580px)</button>
-              <button type="button" id="mc-serp-mobile" class="preset-pill" aria-pressed="false">Mobile SERP (~360px)</button>
+              <button type="button" id="mc-serp-desktop" class="preset-pill" aria-pressed="true">Desktop Google (580px)</button>
+              <button type="button" id="mc-serp-mobile" class="preset-pill" aria-pressed="false">Mobile Google (560px)</button>
             </div>
 
             <div id="mc-serp-box" class="serp-box">
@@ -398,7 +419,9 @@
             <div class="social-platform-row" role="group" aria-label="Social share platform preview">
               <button type="button" class="preset-pill" data-social-platform="facebook" aria-pressed="true">FB / LinkedIn</button>
               <button type="button" class="preset-pill" data-social-platform="x" aria-pressed="false">X / Twitter</button>
-              <button type="button" class="preset-pill" data-social-platform="slack" aria-pressed="false">Slack / Discord</button>
+              <button type="button" class="preset-pill" data-social-platform="slack" aria-pressed="false">Slack</button>
+              <button type="button" class="preset-pill" data-social-platform="discord" aria-pressed="false">Discord</button>
+              <button type="button" class="preset-pill" data-social-platform="whatsapp" aria-pressed="false">WhatsApp</button>
             </div>
 
             <div id="mc-og-box" class="og-preview-box">
@@ -406,17 +429,99 @@
               <div class="og-preview-body">
                 <div id="mc-og-domain" class="og-preview-domain">metacheckpro.com</div>
                 <p id="mc-og-title" class="og-preview-title">Open Graph Preview Title</p>
-                <p id="mc-og-desc" class="og-preview-desc">Open Graph summary shown on Slack, LinkedIn, X, and Facebook.</p>
+                <p id="mc-og-desc" class="og-preview-desc">Open Graph summary shown on Slack, LinkedIn, X, Discord, WhatsApp, and Facebook.</p>
               </div>
+            </div>
+
+            <div class="og-fix-banner">
+              <span>Need a sharper 1200&times;630 social card image?</span>
+              <button type="button" id="mc-open-og-studio" class="mini-action-btn is-accent">Design Free OG Image &darr;</button>
             </div>
 
             <ul id="mc-issues" class="checker-issues"></ul>
 
             <pre id="mc-fix-code" class="checker-code-pre"></pre>
             <div class="hero-cta-row">
-              <button type="button" id="mc-copy-btn" class="btn-primary">Copy Corrected Meta Tags</button>
+              <button type="button" id="mc-copy-btn" class="btn-primary btn-glow">Copy Corrected Meta Tags</button>
               <a id="mc-open-live-audit" class="btn-outline" href="/live-audit">Coach Me Live on This Page &rarr;</a>
               <span id="mc-copy-status" role="status" style="font-size:0.86rem;color:var(--score-green);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. Free 1200x630 Open Graph Image Studio (100% Client-Side Canvas, Zero Watermarks) -->
+    <section id="og-studio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="hero-badge" style="margin-bottom:0.85rem;">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>100% Free &middot; Zero Watermarks &middot; Instant 1200&times;630 PNG</span>
+          </div>
+          <h2>Free Open Graph Social Card Image Studio</h2>
+          <p>Missing or blurry <code>og:image</code>? Design a crisp 1200&times;630 share card right in your browser, preview it across 5 platforms above, and export the PNG in one click.</p>
+        </div>
+
+        <div class="og-studio-grid">
+          <div class="checker-panel og-studio-controls">
+            <div class="checker-label-row" style="margin-bottom:0.65rem;">
+              <span style="font-weight:700;font-size:0.9rem;">Choose Template</span>
+              <button type="button" id="og-sync-btn" class="mini-action-btn">Pull From URL Scanner</button>
+            </div>
+            <div class="og-tpl-grid" role="group" aria-label="OG image templates">
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="aurora" aria-pressed="true">Midnight Aurora</button>
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="terminal" aria-pressed="false">Carbon Terminal</button>
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="launch" aria-pressed="false">Electric Launch</button>
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="emerald" aria-pressed="false">Emerald SaaS</button>
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="editorial" aria-pressed="false">Editorial Light</button>
+              <button type="button" class="preset-pill og-tpl-btn" data-og-tpl="sunset" aria-pressed="false">Sunset Bold</button>
+            </div>
+
+            <div class="checker-field">
+              <div class="checker-label-row"><label for="og-studio-eyebrow">Top Pill / Tag</label></div>
+              <input id="og-studio-eyebrow" class="checker-input" type="text" value="FREE SEO TOOL" maxlength="40" placeholder="e.g. LAUNCHING TODAY or GUIDE">
+            </div>
+
+            <div class="checker-field">
+              <div class="checker-label-row"><label for="og-studio-title">Card Headline</label></div>
+              <input id="og-studio-title" class="checker-input" type="text" value="Fix Your Meta Tags &amp; Social Cards in One Click" maxlength="100" placeholder="Main headline on your 1200x630 image">
+            </div>
+
+            <div class="checker-field">
+              <div class="checker-label-row"><label for="og-studio-sub">Subtitle</label></div>
+              <textarea id="og-studio-sub" class="checker-textarea" style="min-height:66px;" maxlength="180" placeholder="Short value prop or summary line">Instant 0–100 SEO score, pixel-accurate Google SERP previews, and copy-ready HTML fixes.</textarea>
+            </div>
+
+            <div class="checker-two-col">
+              <div class="checker-field">
+                <div class="checker-label-row"><label for="og-studio-domain">Domain / Brand Footer</label></div>
+                <input id="og-studio-domain" class="checker-input" type="text" value="metacheckpro.com" maxlength="60">
+              </div>
+              <div class="checker-field">
+                <div class="checker-label-row"><label for="og-studio-accent">Accent Color</label></div>
+                <div class="og-swatch-row">
+                  <input id="og-studio-accent" class="og-color-input" type="color" value="#38bdf8" aria-label="Pick accent color">
+                  <button type="button" class="og-swatch" data-og-color="#38bdf8" style="background:#38bdf8;" aria-label="Cyan"></button>
+                  <button type="button" class="og-swatch" data-og-color="#22c55e" style="background:#22c55e;" aria-label="Emerald"></button>
+                  <button type="button" class="og-swatch" data-og-color="#818cf8" style="background:#818cf8;" aria-label="Indigo"></button>
+                  <button type="button" class="og-swatch" data-og-color="#f43f5e" style="background:#f43f5e;" aria-label="Rose"></button>
+                  <button type="button" class="og-swatch" data-og-color="#f59e0b" style="background:#f59e0b;" aria-label="Amber"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checker-panel og-studio-stage">
+            <div class="og-canvas-frame">
+              <canvas id="og-studio-canvas" width="1200" height="630" aria-label="Live 1200 by 630 Open Graph social card preview"></canvas>
+            </div>
+            <div class="og-studio-meta">
+              <span>Output: <strong>1200 &times; 630 px PNG</strong> (1.91:1 &mdash; optimal for X, LinkedIn, Facebook, Slack, Discord &amp; WhatsApp)</span>
+            </div>
+            <div class="hero-cta-row">
+              <button type="button" id="og-download-btn" class="btn-primary btn-glow">Download 1200&times;630 PNG</button>
+              <button type="button" id="og-apply-preview-btn" class="btn-outline">Preview in Social Cards Above &uarr;</button>
             </div>
           </div>
         </div>
@@ -825,6 +930,7 @@
     </div>
   </footer>
 
-  <script src="/script.min.js?v=20261217a"></script>
+  <div id="mc-toast" class="mc-toast" role="status" aria-live="polite" hidden></div>
+  <script src="/script.min.js?v=20261217b"></script>
 </body>
 </html>
