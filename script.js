@@ -11,17 +11,13 @@
   function trackEvent(eventName) {
     try {
       var payload = JSON.stringify({ event: eventName, path: window.location.pathname || "/" });
-      if (navigator.sendBeacon) {
-        var blob = new Blob([payload], { type: "application/json" });
-        navigator.sendBeacon(API_BASE + "/event", blob);
-      } else {
-        fetch(API_BASE + "/event", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: payload,
-          keepalive: true,
-        }).catch(function () {});
-      }
+      fetch(API_BASE + "/event", {
+        method: "POST",
+        credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: payload,
+        keepalive: true,
+      }).catch(function () {});
     } catch (e) {}
   }
 
