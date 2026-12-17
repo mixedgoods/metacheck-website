@@ -126,6 +126,46 @@
     if (savedKey && elLicenseInput) elLicenseInput.value = savedKey;
   } catch (e) {}
 
+  // Auto-claim license key after Stripe Checkout redirect (?checkout=success&session_id=...)
+  (function claimStripeReturn() {
+    var params = new URLSearchParams(window.location.search);
+    var sessionId = params.get("session_id");
+    if (params.get("checkout") !== "success" || !sessionId) return;
+    if (elLicenseStatus) {
+      elLicenseStatus.textContent = "Confirming your Stripe checkout and activating your license key...";
+      elLicenseStatus.className = "url-scan-status";
+    }
+    fetch(API_BASE + "/claim-checkout-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId: sessionId }),
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        if (data && data.ok && data.licenseKey) {
+          if (elLicenseInput) elLicenseInput.value = data.licenseKey;
+          try { window.localStorage.setItem(KEY_STORAGE, data.licenseKey); } catch (e) {}
+          if (elLicenseStatus) {
+            var label = data.tier === "agency" ? "Agency" : "Pro";
+            elLicenseStatus.textContent = "Payment confirmed! Your " + label + " key is saved (" + data.licenseKey + ") — paste it into the Chrome/Edge extension too.";
+            elLicenseStatus.className = "url-scan-status is-good";
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        } else if (elLicenseStatus) {
+          elLicenseStatus.textContent = (data && data.error) || "Payment received — refresh in a few seconds or check your email for your license key.";
+          elLicenseStatus.className = "url-scan-status is-err";
+        }
+      })
+      .catch(function () {
+        if (elLicenseStatus) {
+          elLicenseStatus.textContent = "Could not reach license server. Refresh in a moment or email hello@metacheckpro.com.";
+          elLicenseStatus.className = "url-scan-status is-err";
+        }
+      });
+  })();
+
   // Load URL into Audit Context
   if (elUrlForm && elUrlInput) {
     elUrlForm.addEventListener("submit", function (ev) {
