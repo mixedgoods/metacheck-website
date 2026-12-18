@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
 
-  <link rel="stylesheet" href="/styles.min.css?v=20261218c">
+  <link rel="stylesheet" href="/styles.min.css?v=20261218d">
 
   <script type="application/ld+json">
   {
@@ -351,7 +351,7 @@
         </div>
 
         <div class="checker-shell">
-          <div class="checker-panel">
+          <div class="checker-panel checker-panel-editor">
             <div class="checker-presets" role="group" aria-label="Load sample page tags">
               <button type="button" class="preset-pill" data-preset="healthy" aria-pressed="true">Healthy SEO Page</button>
               <button type="button" class="preset-pill" data-preset="issues" aria-pressed="false">Truncated Title &amp; Missing OG</button>
@@ -416,6 +416,14 @@
                 <button type="button" id="mc-parse-btn" class="btn-outline" style="margin-top:0.55rem;">Parse HTML Tags</button>
               </div>
             </details>
+
+            <div class="checker-jump-row" role="navigation" aria-label="Jump to audit output">
+              <span class="checker-jump-label">Jump to:</span>
+              <a class="checker-jump-pill" href="#mc-anchor-serp">SERP</a>
+              <a class="checker-jump-pill" href="#mc-anchor-social">Social Cards</a>
+              <a class="checker-jump-pill" href="#mc-issues">Issues</a>
+              <a class="checker-jump-pill" href="#mc-anchor-fix">Copy HTML</a>
+            </div>
           </div>
 
           <div class="checker-panel" aria-live="polite">
@@ -439,7 +447,7 @@
 
             <div id="mc-tech-badges" class="tech-badges-row" hidden></div>
 
-            <div class="serp-tabs" role="group" aria-label="SERP viewport mode">
+            <div id="mc-anchor-serp" class="serp-tabs" role="group" aria-label="SERP viewport mode">
               <button type="button" id="mc-serp-desktop" class="preset-pill" aria-pressed="true">Desktop Google (580px)</button>
               <button type="button" id="mc-serp-mobile" class="preset-pill" aria-pressed="false">Mobile Google (560px)</button>
             </div>
@@ -450,7 +458,7 @@
               <p id="mc-serp-desc" class="serp-desc">Audit title tags and meta descriptions locally.</p>
             </div>
 
-            <div class="social-platform-row" role="group" aria-label="Social share platform preview">
+            <div id="mc-anchor-social" class="social-platform-row" role="group" aria-label="Social share platform preview">
               <button type="button" class="preset-pill" data-social-platform="facebook" aria-pressed="true">FB / LinkedIn</button>
               <button type="button" class="preset-pill" data-social-platform="x" aria-pressed="false">X / Twitter</button>
               <button type="button" class="preset-pill" data-social-platform="slack" aria-pressed="false">Slack</button>
@@ -472,10 +480,10 @@
               <button type="button" id="mc-open-og-studio" class="mini-action-btn is-accent">Design Free OG Image &darr;</button>
             </div>
 
-            <ul id="mc-issues" class="checker-issues"></ul>
+            <ul id="mc-issues" class="checker-issues" style="scroll-margin-top:90px;"></ul>
 
-            <pre id="mc-fix-code" class="checker-code-pre"></pre>
-            <div class="hero-cta-row">
+            <pre id="mc-fix-code" class="checker-code-pre" style="scroll-margin-top:90px;"></pre>
+            <div id="mc-anchor-fix" class="hero-cta-row">
               <button type="button" id="mc-copy-btn" class="btn-primary btn-glow">Copy Corrected Meta Tags</button>
               <a id="mc-open-live-audit" class="btn-outline" href="/live-audit">Coach Me Live on This Page &rarr;</a>
               <span id="mc-copy-status" role="status" style="font-size:0.86rem;color:var(--score-green);"></span>
@@ -1008,6 +1016,6 @@
   </footer>
 
   <div id="mc-toast" class="mc-toast" role="status" aria-live="polite" hidden></div>
-  <script src="/script.min.js?v=20261218c"></script>
+  <script src="/script.min.js?v=20261218d"></script>
 </body>
 </html>

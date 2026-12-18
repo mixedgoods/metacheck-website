@@ -307,7 +307,7 @@
         url: "https://metacheckpro.com/meta-tag-checklist",
         canonical: "https://metacheckpro.com/meta-tag-checklist",
         h1: "Pre-Publish SEO Meta Tag Checklist",
-        ogImage: "https://metacheckpro.com/og-image.png",
+        ogImage: "https://metacheckpro.com/og-image.png?v=20261218d",
       },
       issues: {
         title: "Best Online Widgets and Tools Store for Small Businesses, Startups, Freelancers & Agencies Worldwide",
