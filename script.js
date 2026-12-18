@@ -1130,6 +1130,42 @@
     }
   }
 
+  // Smart Chrome/Edge extension CTA detection (mirrors kblimit.com pattern)
+  var CHROME_EXT_URL = "https://chromewebstore.google.com/detail/metacheck-%E2%80%94-meta-tag-anal/ibjigenmllofbjhmddgbpfpfbmclilpj";
+  var EDGE_EXT_URL = "https://microsoftedge.microsoft.com/addons/detail/hghhmjakmlkloelgdfgafadobkelmpop";
+  var EDGE_ICON_SVG = '<svg class="extension-brand-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">'
+    + '<defs>'
+    + '<linearGradient id="mc-edge-l" x1="4" y1="16" x2="21" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0C59A4"/><stop offset="100%" stop-color="#114A8B"/></linearGradient>'
+    + '<linearGradient id="mc-edge-m" x1="3" y1="8" x2="15" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0078D4"/><stop offset="60%" stop-color="#1A9CEB"/><stop offset="100%" stop-color="#35C1F1"/></linearGradient>'
+    + '<linearGradient id="mc-edge-t" x1="4" y1="3" x2="21" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#35C1F1"/><stop offset="50%" stop-color="#1AD2A3"/><stop offset="100%" stop-color="#5BE27F"/></linearGradient>'
+    + '</defs>'
+    + '<path d="M19.9 16.4c-.9.5-2.1.8-3.4.8-3.8 0-6.8-2.4-6.8-5.5 0-1.1.5-2.2 1.4-2.9-3.6.2-5.4 3.4-5.4 6.7 0 4.3 3.4 7.5 7.7 7.5 3.4 0 6.2-1.8 7.6-4.7.2-.5-.2-1.1-.7-1.4-.1-.1-.2-.3-.4-.5Z" fill="url(#mc-edge-l)"/>'
+    + '<path d="M11.1 8.8c-1.8 1.2-2.7 3.2-2.5 5.3.2 2.9 2.7 5.2 6.1 5.6-3.7 1.3-8.1-.1-10.3-3.5-1.6-2.4-1.8-5.6-.5-8.2C5.4 4.8 8.7 2.8 12.3 3c-2.6 1.1-3.3 4.3-1.2 5.8Z" fill="url(#mc-edge-m)"/>'
+    + '<path d="M12.2 1.5C6.8 1.5 2.4 5.5 1.8 10.8c1-2.7 3.7-4.5 6.8-4.5 3.1 0 5.3 1.7 5.3 4.1 0 1.4-.9 2.4-2.2 2.8 2.1.7 5 .6 7.3-.4 1.8-.8 3-2.3 3-4.2C22 4.4 17.6 1.5 12.2 1.5Z" fill="url(#mc-edge-t)"/>'
+    + '</svg>';
+
+  var isEdge = /Edg\//.test(navigator.userAgent || "");
+  document.querySelectorAll("[data-smart-ext-cta]").forEach(function (el) {
+    if (isEdge) {
+      el.setAttribute("href", EDGE_EXT_URL);
+      el.setAttribute("data-browser", "edge");
+      var label = el.querySelector("[data-ext-label]");
+      if (label) label.textContent = el.getAttribute("data-edge-label") || "Add to Edge";
+      var oldSvg = el.querySelector("svg");
+      if (oldSvg) oldSvg.outerHTML = EDGE_ICON_SVG;
+    } else {
+      el.setAttribute("data-browser", "chrome");
+    }
+    el.addEventListener("click", function () {
+      trackEvent("ext_install_click");
+    });
+  });
+  var altLink = document.getElementById("hero-alt-store-link");
+  if (altLink && isEdge) {
+    altLink.setAttribute("href", CHROME_EXT_URL);
+    altLink.textContent = "Also on Chrome";
+  }
+
   // Register lightweight PWA offline Service Worker
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
     window.addEventListener("load", function () {

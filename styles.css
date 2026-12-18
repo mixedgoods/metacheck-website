@@ -375,6 +375,94 @@ summary:focus-visible {
   color: #ffffff;
 }
 
+.extension-brand-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hero-trust-line {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-extensions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-extensions-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.footer-store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.store-badge-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #334155;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.store-badge-card:hover {
+  background-color: #1e293b;
+  border-color: #10b981;
+  color: #ffffff;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.store-badge-card:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.store-badge-kicker {
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.store-badge-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
 .btn-outline {
   display: inline-flex;
   align-items: center;
