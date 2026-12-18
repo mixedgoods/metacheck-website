@@ -2,6 +2,10 @@
 
 > MetaCheck (`https://metacheckpro.com/`) is a live URL SEO meta tag analyzer, Desktop & Mobile Google SERP simulator, multi-platform Open Graph validator (FB/LinkedIn, X/Twitter, Slack/Discord), companion Chrome/Edge extension, and real-time Live AI Voice & Screen SEO Coach.
 
+## Browser Extension Install Links (Live)
+- Chrome Web Store: `https://chromewebstore.google.com/detail/metacheck-%E2%80%94-meta-tag-anal/ibjigenmllofbjhmddgbpfpfbmclilpj`
+- Microsoft Edge Add-ons: `https://microsoftedge.microsoft.com/addons/detail/hghhmjakmlkloelgdfgafadobkelmpop`
+
 ## Pricing & Plans (External Stripe Billing)
 - **Free ($0):** Unlimited single-page live URL and browser-local meta tag audits, Desktop & Mobile SERP previews, FB/X/Slack previews, robots/viewport/lang/JSON-LD checks, H1–H6 outline, copy-ready HTML fixes, and the core Chrome/Edge extension.
 - **Pro ($29/month or $249/year):** Everything in Free + 60 minutes/month of Live AI Voice & Screen SEO Coach (`gemini-live-1` over WebRTC), live AI rewritten HTML tag generator, single-page & bulk CSV/JSON audit exports, and local scan history.

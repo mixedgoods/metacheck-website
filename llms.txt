@@ -4,6 +4,8 @@
 ## Core Web Tools & Pricing
 - [MetaCheck Home & Live URL Meta Tag Checker](https://metacheckpro.com/): Free ($0) live URL and local meta tag audit, 0-100 SEO score, Desktop (~580px) and Mobile (~360px) SERP previews, FB/LinkedIn, X, and Slack/Discord social cards, robots/JSON-LD checks, and copy-ready HTML fixes.
 - [MetaCheck Live AI Voice & Screen SEO Coach](https://metacheckpro.com/live-audit): Real-time WebRTC voice and 1 FPS screen-share SEO auditing powered by Gemini Live. Included in Pro ($29/mo or $249/yr · 60 min/mo on Gemini Live 1) and Agency ($79/mo or $690/yr · 200 min/mo including Gemini Live Duplex 1).
+- [MetaCheck Chrome Extension (Chrome Web Store)](https://chromewebstore.google.com/detail/metacheck-%E2%80%94-meta-tag-anal/ibjigenmllofbjhmddgbpfpfbmclilpj): Free v1.1.0 companion browser extension (`Alt+Shift+M` and Side Panel) for instant local page meta tag checks.
+- [MetaCheck Edge Extension (Microsoft Edge Add-ons)](https://microsoftedge.microsoft.com/addons/detail/hghhmjakmlkloelgdfgafadobkelmpop): Free companion browser extension for Microsoft Edge.
 
 ## Guides & References
 - [Pre-Publish Meta Tag Checklist](https://metacheckpro.com/meta-tag-checklist): Copy-paste HTML `<head>` boilerplate and 9-point pre-launch checklist covering `<title>`, `<meta name="description">`, canonicals, robots, JSON-LD, Open Graph, Twitter Cards, and H1 hierarchy.

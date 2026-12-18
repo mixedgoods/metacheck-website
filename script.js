@@ -174,7 +174,7 @@
             if (statusEl) {
               statusEl.textContent = res.data.alreadyRegistered
                 ? "You're already on the list — we'll email you the moment slots open."
-                : "You're in! We'll email you first when Pro checkout & the Chrome extension go live.";
+                : "You're in! MetaCheck is live on Chrome & Edge — we'll email you Pro & Agency updates first.";
               statusEl.className = "waitlist-status is-good";
             }
           } else if (statusEl) {
