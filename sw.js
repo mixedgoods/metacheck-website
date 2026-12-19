@@ -1,4 +1,4 @@
-const CACHE_NAME = "metacheck-v12";
+const CACHE_NAME = "metacheck-v13";
 const PRECACHE_URLS = [
   "/",
   "/live-audit",
@@ -8,8 +8,8 @@ const PRECACHE_URLS = [
   "/meta-description-length",
   "/title-tag-length",
   "/twitter-card-validator-guide",
-  "/styles.min.css?v=20261218e",
-  "/script.min.js?v=20261218e",
+  "/styles.min.css?v=20261218f",
+  "/script.min.js?v=20261218f",
   "/favicon.ico",
   "/favicon.svg"
 ];

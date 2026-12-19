@@ -1126,7 +1126,138 @@
           showToast("Live preview updated across all 5 social cards!");
         });
       }
+
+      var ogHostedCodeEl = document.getElementById("og-hosted-code");
+      var ogCopyHostedBtn = document.getElementById("og-copy-hosted-btn");
+      function updateHostedOgSnippet() {
+        if (!ogHostedCodeEl) return;
+        var t = (ogTitleIn && ogTitleIn.value.trim()) || "Your Page Title";
+        var s = (ogSubIn && ogSubIn.value.trim()) || "MetaCheck Pro dynamic OG card";
+        var d = (ogDomainIn && ogDomainIn.value.trim()) || "yourdomain.com";
+        var c = ((ogAccentIn && ogAccentIn.value) || "#38bdf8").replace(/^#/, "");
+        var savedProKey = "";
+        try { savedProKey = window.localStorage.getItem("metacheck-live-license-v1") || ""; } catch (e) {}
+        var keyParam = savedProKey ? savedProKey : "YOUR_PRO_KEY";
+        var ogUrl = API_BASE + "/v1/og?title=" + encodeURIComponent(t) + "&sub=" + encodeURIComponent(s) + "&domain=" + encodeURIComponent(d) + "&accent=" + encodeURIComponent(c) + "&key=" + encodeURIComponent(keyParam);
+        ogHostedCodeEl.textContent = '<meta property="og:image" content="' + ogUrl + '">';
+      }
+      [ogTitleIn, ogSubIn, ogDomainIn, ogAccentIn].forEach(function (el) {
+        if (el) el.addEventListener("input", updateHostedOgSnippet);
+      });
+      if (ogCopyHostedBtn && ogHostedCodeEl) {
+        ogCopyHostedBtn.addEventListener("click", function () {
+          var txt = ogHostedCodeEl.textContent || "";
+          if (navigator.clipboard && txt) {
+            navigator.clipboard.writeText(txt).then(function () {
+              showToast("Copied Hosted Dynamic OG tag!");
+            }).catch(function () {});
+          }
+        });
+      }
+      updateHostedOgSnippet();
       renderOgStudio();
+    }
+
+    // 1-Click AI Rewrite (Pro) inside #live-checker
+    var aiRewriteBtn = document.getElementById("mc-ai-rewrite-btn");
+    var aiRewriteBox = document.getElementById("mc-ai-rewrite-box");
+    var aiRewriteStatus = document.getElementById("mc-ai-rewrite-status");
+    var aiKeyGate = document.getElementById("mc-ai-key-gate");
+    var aiKeyInput = document.getElementById("mc-pro-key-input");
+    var aiKeySaveBtn = document.getElementById("mc-pro-key-save");
+    var aiOptionsEl = document.getElementById("mc-ai-options");
+
+    function runAiRewrite(key) {
+      if (!aiRewriteBox || !aiRewriteStatus || !aiOptionsEl) return;
+      aiRewriteBox.hidden = false;
+      if (!key) {
+        if (aiKeyGate) aiKeyGate.hidden = false;
+        aiRewriteStatus.textContent = "Paste your Pro key or unlock Pro ($29/mo) to generate 3 high-CTR rewrites.";
+        return;
+      }
+      if (aiKeyGate) aiKeyGate.hidden = true;
+      aiRewriteStatus.textContent = "Generating 3 high-CTR options...";
+      if (aiRewriteBtn) aiRewriteBtn.disabled = true;
+
+      fetch(API_BASE + "/ai-rewrite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          licenseKey: key,
+          title: elTitle ? elTitle.value.trim() : "",
+          description: elDesc ? elDesc.value.trim() : "",
+          url: elUrl ? elUrl.value.trim() : "",
+          h1: elH1 ? elH1.value.trim() : "",
+        }),
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.data || !res.data.ok) {
+            if (aiKeyGate) aiKeyGate.hidden = false;
+            aiRewriteStatus.textContent = (res.data && res.data.error) || "Could not verify Pro license key.";
+            return;
+          }
+          trackEvent("ai_rewrite");
+          aiRewriteStatus.textContent = "Click Apply to test any option in your live SERP preview.";
+          aiOptionsEl.textContent = "";
+          (res.data.options || []).forEach(function (opt) {
+            var card = document.createElement("div");
+            card.className = "ai-option-card";
+            var top = document.createElement("div");
+            top.className = "ai-option-top";
+            var angle = document.createElement("span");
+            angle.className = "ai-option-angle";
+            angle.textContent = opt.angle + " · " + opt.title.length + " / " + opt.description.length + " chars";
+            var applyBtn = document.createElement("button");
+            applyBtn.type = "button";
+            applyBtn.className = "mini-action-btn is-accent";
+            applyBtn.textContent = "Apply to Preview";
+            applyBtn.addEventListener("click", function () {
+              if (elTitle) elTitle.value = opt.title;
+              if (elDesc) elDesc.value = opt.description;
+              evaluate();
+              showToast("Applied AI rewrite to SERP & social previews!");
+            });
+            top.appendChild(angle);
+            top.appendChild(applyBtn);
+            var tEl = document.createElement("div");
+            tEl.style.fontWeight = "700";
+            tEl.style.fontSize = "0.9rem";
+            tEl.textContent = opt.title;
+            var dEl = document.createElement("div");
+            dEl.style.fontSize = "0.84rem";
+            dEl.style.color = "var(--text-muted)";
+            dEl.style.marginTop = "0.2rem";
+            dEl.textContent = opt.description;
+            card.appendChild(top);
+            card.appendChild(tEl);
+            card.appendChild(dEl);
+            aiOptionsEl.appendChild(card);
+          });
+        })
+        .catch(function () {
+          aiRewriteStatus.textContent = "Network error generating rewrites. Please try again.";
+        })
+        .finally(function () {
+          if (aiRewriteBtn) aiRewriteBtn.disabled = false;
+        });
+    }
+
+    if (aiRewriteBtn) {
+      aiRewriteBtn.addEventListener("click", function () {
+        var key = "";
+        try { key = window.localStorage.getItem("metacheck-live-license-v1") || ""; } catch (e) {}
+        runAiRewrite(key);
+      });
+    }
+    if (aiKeySaveBtn && aiKeyInput) {
+      aiKeySaveBtn.addEventListener("click", function () {
+        var key = aiKeyInput.value.trim();
+        if (!key) return;
+        try { window.localStorage.setItem("metacheck-live-license-v1", key); } catch (e) {}
+        if (typeof updateHostedOgSnippet === "function") updateHostedOgSnippet();
+        runAiRewrite(key);
+      });
     }
   }
 

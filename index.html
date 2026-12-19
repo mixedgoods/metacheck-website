@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://metacheckpro.com/og-image.png">
   <meta name="twitter:image:alt" content="MetaCheck SEO meta tag analyzer card showing headline and green 98 score graphic">
 
-  <link rel="stylesheet" href="/styles.min.css?v=20261218e">
+  <link rel="stylesheet" href="/styles.min.css?v=20261218f">
 
   <script type="application/ld+json">
   {
@@ -485,8 +485,22 @@
             <pre id="mc-fix-code" class="checker-code-pre" style="scroll-margin-top:90px;"></pre>
             <div id="mc-anchor-fix" class="hero-cta-row">
               <button type="button" id="mc-copy-btn" class="btn-primary btn-glow">Copy Corrected Meta Tags</button>
+              <button type="button" id="mc-ai-rewrite-btn" class="btn-outline">AI Rewrite Tags (Pro)</button>
               <a id="mc-open-live-audit" class="btn-outline" href="/live-audit">Coach Me Live on This Page &rarr;</a>
               <span id="mc-copy-status" role="status" style="font-size:0.86rem;color:var(--score-green);"></span>
+            </div>
+            <div id="mc-ai-rewrite-box" class="ai-rewrite-box" hidden>
+              <div class="ai-rewrite-head">
+                <strong>1-Click AI Title &amp; Meta Rewrites (Pro)</strong>
+                <span id="mc-ai-rewrite-status" style="font-size:0.82rem;color:var(--text-muted);"></span>
+              </div>
+              <div id="mc-ai-key-gate" class="url-scan-form" style="margin-top:0.55rem;" hidden>
+                <label for="mc-pro-key-input" class="skip-link">MetaCheck Pro license key</label>
+                <input id="mc-pro-key-input" class="checker-input" type="text" placeholder="Paste Pro/Agency key to unlock AI rewrites" autocomplete="off" spellcheck="false">
+                <button type="button" id="mc-pro-key-save" class="btn-outline">Activate Key</button>
+                <button type="button" class="btn-primary" data-checkout-tier="pro">Unlock Pro</button>
+              </div>
+              <div id="mc-ai-options" class="ai-rewrite-options"></div>
             </div>
             <div style="margin-top:1rem;padding:0.9rem 1rem;border-radius:12px;border:1px solid var(--border-strong);border-left:3px solid var(--accent);background:var(--bg-subtle);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
               <div style="flex:1 1 260px;font-size:0.86rem;color:var(--text-muted);line-height:1.45;">
@@ -570,6 +584,14 @@
             <div class="hero-cta-row">
               <button type="button" id="og-download-btn" class="btn-primary btn-glow">Download 1200&times;630 PNG</button>
               <button type="button" id="og-apply-preview-btn" class="btn-outline">Preview in Social Cards Above &uarr;</button>
+            </div>
+            <div class="hosted-og-box">
+              <div class="hosted-og-head">
+                <strong>Hosted Dynamic OG Image URL (Pro)</strong>
+                <button type="button" class="mini-action-btn" id="og-copy-hosted-btn">Copy Dynamic URL</button>
+              </div>
+              <pre id="og-hosted-code" class="checker-code-pre" style="margin:0.5rem 0 0;font-size:0.76rem;"></pre>
+              <p style="margin:0.45rem 0 0;font-size:0.8rem;color:var(--text-muted);">Auto-generates social cards from query params (<code>?title=&amp;sub=&amp;domain=&amp;key=</code>). <button type="button" class="link-btn" data-checkout-tier="pro" style="color:#60a5fa;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font:inherit;">Unlock Pro (2,500/mo) &rarr;</button></p>
             </div>
           </div>
         </div>
@@ -1016,6 +1038,6 @@
   </footer>
 
   <div id="mc-toast" class="mc-toast" role="status" aria-live="polite" hidden></div>
-  <script src="/script.min.js?v=20261218e"></script>
+  <script src="/script.min.js?v=20261218f"></script>
 </body>
 </html>

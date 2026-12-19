@@ -2144,6 +2144,53 @@ html.light-mode .btn-danger {
   display: none;
 }
 
+.ai-rewrite-box,
+.hosted-og-box {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.ai-rewrite-head,
+.hosted-og-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ai-rewrite-options {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.ai-option-card {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.ai-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.ai-option-angle {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #60a5fa;
+}
+
 /* ==========================================================================
    Visual Polish, Aurora Hero, Pixel SERP Meters, SVG Score Ring & OG Studio
    ========================================================================== */
