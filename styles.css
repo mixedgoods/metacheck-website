@@ -2140,6 +2140,10 @@ html.light-mode .btn-danger {
   color: #b91c1c;
 }
 
+.btn-danger[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    Visual Polish, Aurora Hero, Pixel SERP Meters, SVG Score Ring & OG Studio
    ========================================================================== */
